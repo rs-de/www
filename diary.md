@@ -9,3 +9,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 1. Replace Next.js site with Remix 3 scaffold; keep content and used images
    `git switch -c remix3 && git rm <next app> && npx remix@3.3.0 new (copied in)`
+
+2. Strip scaffold demo, reduce to hello world page
+   `(delete home-page.tsx, prompt-button.tsx, favicon.svg; simplify controller.tsx)`
