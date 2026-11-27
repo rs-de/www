@@ -20,6 +20,7 @@ Collected for the content refresh (deliberately unchanged in the port):
 - Home: "Github Copilot X" (renamed), Atom link (atom.io is gone), "Theses" → "Thesis", tools/frameworks list predates 2024, no AI tooling
 - Projects: newest is 2023; shopping-list2 and clockout are missing; the shopping-list QR code points to the legacy Vercel app
 - Blog: DeepL titles like "Bauchgefühl schätzt"; German notice box was meant to be yellow (its Tailwind classes never existed, so it is grey)
+- Privacy: generic boilerplate — covers donations and a contact form that don't exist, doesn't mention hosting on Fly.io (IP addresses/server logs); needs a legal update
 
 ## Project Commands
 
