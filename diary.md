@@ -21,3 +21,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 5. Layout shell: plain CSS with Radix tokens, navbar with popover menu, footer
    `(add app/assets/main.css, app/ui/{document,navbar,footer}.tsx; wire stylesheet)`
+
+6. i18n: browser language via redirect to /de, text-keyed t() with sync check
+   `(add app/utils/i18n.ts, app/i18n/de.ts, i18n middleware, scripts/i18n-sync.ts)`

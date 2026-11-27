@@ -1,7 +1,11 @@
 import type { Handle } from "remix/component"
 
+import { createTranslator, type Lang, localePath } from "../utils/i18n.ts"
+
 export interface NavbarProps {
-	/** Path of the current page, to mark its menu link with aria-current. */
+	lang: Lang
+	prefix: Lang | undefined
+	/** App path of the current page, to mark its menu link with aria-current. */
 	currentPath?: string
 }
 
@@ -9,13 +13,14 @@ const MENU_ID = "app-nav-menu"
 
 export function Navbar(handle: Handle<NavbarProps>) {
 	return () => {
-		const { currentPath } = handle.props
-		const current = (href: string) =>
-			href === currentPath ? ("page" as const) : undefined
+		const { lang, prefix, currentPath } = handle.props
+		const t = createTranslator(lang)
+		const current = (path: string) =>
+			path === currentPath ? ("page" as const) : undefined
 
 		return (
 			<nav class="app-nav">
-				<a href="/">
+				<a href={localePath(prefix, "/")}>
 					<div class="app-nav__brand-row">
 						<img
 							class="app-nav__logo"
@@ -34,7 +39,7 @@ export function Navbar(handle: Handle<NavbarProps>) {
 					type="button"
 					class="app-nav__menu-button"
 					popovertarget={MENU_ID}
-					aria-label="Menu"
+					aria-label={t("Menu")}
 				>
 					<svg
 						viewBox="0 0 24 24"
@@ -51,19 +56,22 @@ export function Navbar(handle: Handle<NavbarProps>) {
 					</svg>
 				</button>
 				<div id={MENU_ID} class="app-nav__menu" popover="auto">
-					<a href="/blog" aria-current={current("/blog")}>
+					<a href={localePath(prefix, "/blog")} aria-current={current("/blog")}>
 						Blog
 					</a>
-					<a href="/projects" aria-current={current("/projects")}>
-						Projects
+					<a
+						href={localePath(prefix, "/projects")}
+						aria-current={current("/projects")}
+					>
+						{t("Projects")}
 					</a>
-					<a href="mailto:contact@rushsoft.de">Contact</a>
+					<a href="mailto:contact@rushsoft.de">{t("Contact")}</a>
 					<a
 						class="app-nav__github"
 						href="https://github.com/rs-de/www"
-						title="View on GitHub"
+						title={t("View on GitHub")}
 					>
-						<span class="sr-only">View on GitHub</span>
+						<span class="sr-only">{t("View on GitHub")}</span>
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<path
 								fill-rule="evenodd"

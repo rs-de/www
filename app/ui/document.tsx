@@ -2,6 +2,7 @@ import type { Handle, RemixNode } from "remix/component"
 import { ImportMap } from "remix/component/server"
 
 import { scriptEntry, stylesheetHref } from "../assets.ts"
+import type { Lang } from "../utils/i18n.ts"
 import { Footer } from "./footer.tsx"
 import { Navbar } from "./navbar.tsx"
 
@@ -9,7 +10,10 @@ export interface DocumentProps {
 	children?: RemixNode
 	head?: RemixNode
 	title?: string
-	/** Path of the current page, passed on to the navbar. */
+	lang: Lang
+	/** The URL's language prefix, kept on every link (see localePath). */
+	prefix: Lang | undefined
+	/** App path of the current page without prefix, e.g. "/blog". */
 	currentPath?: string
 }
 
@@ -17,11 +21,18 @@ const DEFAULT_TITLE = "Jochen Probst – Web application development"
 
 export function Document(handle: Handle<DocumentProps>) {
 	return () => {
-		const { children, head, title = DEFAULT_TITLE, currentPath } = handle.props
+		const {
+			children,
+			head,
+			title = DEFAULT_TITLE,
+			lang,
+			prefix,
+			currentPath,
+		} = handle.props
 		const { href, importMap, preloads } = scriptEntry
 
 		return (
-			<html lang="en">
+			<html lang={lang}>
 				<head>
 					<meta charSet="utf-8" />
 					<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,9 +49,9 @@ export function Document(handle: Handle<DocumentProps>) {
 				</head>
 				<body>
 					<div class="app-root">
-						<Navbar currentPath={currentPath} />
+						<Navbar lang={lang} prefix={prefix} currentPath={currentPath} />
 						<main class="app-main">{children}</main>
-						<Footer />
+						<Footer lang={lang} prefix={prefix} />
 					</div>
 				</body>
 			</html>

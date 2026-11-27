@@ -24,7 +24,8 @@ pnpm hmr            # dev server with live server + browser updates
 pnpm start          # production server
 pnpm test           # run tests (remix test)
 pnpm typecheck      # tsc --noEmit
-pnpm check          # Biome lint + format (auto-fix)
+pnpm check          # Biome lint + format (auto-fix) + i18n check
+pnpm i18n:sync      # add new t() strings to app/i18n/de.ts, drop unused ones
 ```
 
 ## Ports
@@ -59,13 +60,26 @@ See `.agents/skills/remix/SKILL.md` (from the Remix 3.3 starter) for the mental 
 - `server.ts` — HTTP server entry point; `hmr.ts` — HMR dev runner
 - `app/router.ts` — middleware wiring
 - `app/routes.ts` — route definitions
-- `app/actions/controller.tsx` — top-level route handlers
+- `app/actions/controller.tsx` — top-level (non-page) route handlers, e.g. assets
+- `app/actions/pages/controller.tsx` — every page route; carries the i18n middleware
+- `app/middleware/i18n.ts` — per-request `lang`/`prefix`/`t` on `context.i18n`, `/de` redirect
+- `app/utils/i18n.ts` + `app/i18n/de.ts` + `scripts/i18n-sync.ts` — i18n core, generated German dictionary, sync/check script
 - `app/ui/document.tsx` — base HTML shell (navbar, main, footer); `app/ui/navbar.tsx`, `app/ui/footer.tsx`
 - `app/assets.ts` — asset server; `app/assets/` — everything browser-reachable: `entry.ts` (browser entry), `main.css`
 - `content/` — blog and project markdown and UI messages carried over from the Next.js site, per locale (`en/`, `de/`); to be reshaped as each page is ported
 - `public/` — static files
 
 Run `npx remix doctor` after structural or configuration changes.
+
+## Language Handling
+
+Same file layout and text-keyed `t("English text")` as clockout/shopping-list2 (`webapp-paradigms` → `reference/i18n.md`), but the language is part of the URL, kept from the Next.js site:
+
+- `/`, `/blog`, … (no prefix) follow the browser: German `Accept-Language` → 307 to `/de/…`; everyone else gets English
+- `/en/…`, `/de/…` are served as addressed; other prefixes are 404
+- links keep the prefix the visitor came in with (`localePath(prefix, path)` or `routes.pages.x.href({ lang: prefix })`)
+- no visible language switch — users don't switch languages
+- page routes spell the optional segment into each pattern: `/(:lang)` for home, `/(:lang/)<path>` below it (a shared `route("(/:lang)", …)` prefix breaks matching)
 
 ## Design Decisions
 
