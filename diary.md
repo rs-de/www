@@ -27,3 +27,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 7. Port home page: hero, experience, companies; prose styles; plural via Intl
    `(add pages/home-page.tsx, ui/rich-text.tsx, prose + home CSS; de.ts strings)`
+
+8. Port blog: markdown via marked, server-side highlight.js, German metadata
+   `(add data/blog.ts, pages/blog-*.tsx, content/blogposts.ts; prose/code CSS)`

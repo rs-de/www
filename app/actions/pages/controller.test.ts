@@ -104,3 +104,68 @@ describe("home page", () => {
 		)
 	})
 })
+
+describe("blog", () => {
+	it("lists every post with date and link, in English", async () => {
+		const html = await (await get("/blog")).text()
+		assert.match(html, /<h1>Blogposts<\/h1>/)
+		assert.equal(html.match(/class="blog-card"/g)?.length, 6)
+		assert.match(html, /Darkmode and it's toggle button/)
+		assert.match(html, /<time datetime="2023-08-17">Aug 17, 2023<\/time>/)
+		assert.match(html, /href="\/blog\/2023-04-why-no-dark-light-theme-switch"/)
+	})
+
+	it("lists German titles, dates and /de links under /de", async () => {
+		const html = await (await get("/de/blog")).text()
+		assert.match(html, /KI-Unterstützung für Entwickler/)
+		assert.match(html, /<time datetime="2023-08-17">17\. Aug\. 2023<\/time>/)
+		assert.match(
+			html,
+			/href="\/de\/blog\/thank-you-open-source"[^>]*>Weiterlesen/,
+		)
+	})
+
+	it("redirects German browsers from an unprefixed post to /de", async () => {
+		const response = await get("/blog/thank-you-open-source", "de")
+		assert.equal(response.status, 307)
+		assert.equal(
+			response.headers.get("Location"),
+			"/de/blog/thank-you-open-source",
+		)
+	})
+
+	it("renders a post with its heading as h1 and highlighted code", async () => {
+		const html = await (
+			await get("/en/blog/artificial-intelligence-developer-support")
+		).text()
+		assert.match(
+			html,
+			/<title>Artificial intelligence developer support<\/title>/,
+		)
+		assert.match(
+			html,
+			/<h1>Artificial Intelligence developer support: An example in 2023<\/h1>/,
+		)
+		assert.doesNotMatch(html, /<h1>Blogpost<\/h1>/)
+		assert.match(
+			html,
+			/<pre class="code-highlighted"><code class="hljs language-typescript">/,
+		)
+		assert.match(html, /<pre><code>import fs from &quot;fs&quot;;/)
+		assert.doesNotMatch(html, /DeepL übersetzt/)
+	})
+
+	it("shows German posts with the translation notice linking to /en", async () => {
+		const html = await (await get("/de/blog/thank-you-open-source")).text()
+		assert.match(html, /<h1>Danke, Open Source!<\/h1>/)
+		assert.match(
+			html,
+			/von DeepL übersetzt[\s\S]*<a href="\/en\/blog\/thank-you-open-source"><b>englische Version<\/b><\/a>/,
+		)
+	})
+
+	it("returns 404 for unknown posts", async () => {
+		assert.equal((await get("/blog/nope")).status, 404)
+		assert.equal((await get("/de/blog/nope")).status, 404)
+	})
+})

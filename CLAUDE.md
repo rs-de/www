@@ -15,6 +15,12 @@ Commit messages follow Conventional Commits (see the `conventional-commits` skil
 
 The site is being rebuilt from Next.js to Remix 3 on the `remix3` branch. `main` still holds and deploys the Next.js site — read its source with `git show main:<path>` (e.g. `git show main:src/pages/index.tsx`). The live site `https://www.rushsoft.de` is the visual reference until cutover. Agreed scope: 1:1 port first, keep the existing URLs (`/`, `/de`, `/en/blog/<id>`, `/de/projects`, `/imprint`, …), content refresh afterwards.
 
+Collected for the content refresh (deliberately unchanged in the port):
+
+- Home: "Github Copilot X" (renamed), Atom link (atom.io is gone), "Theses" → "Thesis", tools/frameworks list predates 2024, no AI tooling
+- Projects: newest is 2023; shopping-list2 and clockout are missing; the shopping-list QR code points to the legacy Vercel app
+- Blog: DeepL titles like "Bauchgefühl schätzt"; German notice box was meant to be yellow (its Tailwind classes never existed, so it is grey)
+
 ## Project Commands
 
 ```sh
@@ -64,9 +70,12 @@ See `.agents/skills/remix/SKILL.md` (from the Remix 3.3 starter) for the mental 
 - `app/actions/pages/controller.tsx` — every page route; carries the i18n middleware
 - `app/middleware/i18n.ts` — per-request `lang`/`prefix`/`t` on `context.i18n`, `/de` redirect
 - `app/utils/i18n.ts` + `app/i18n/de.ts` + `scripts/i18n-sync.ts` — i18n core, generated German dictionary, sync/check script
+- `app/data/blog.ts` — renders the blog markdown once at startup (`marked`, `highlight.js` for fenced blocks naming a language)
+- `app/ui/rich-text.tsx` — `rich()` turns `<b>`/`<a>` markers in translated strings into elements
 - `app/ui/document.tsx` — base HTML shell (navbar, main, footer); `app/ui/navbar.tsx`, `app/ui/footer.tsx`
 - `app/assets.ts` — asset server; `app/assets/` — everything browser-reachable: `entry.ts` (browser entry), `main.css`
-- `content/` — blog and project markdown and UI messages carried over from the Next.js site, per locale (`en/`, `de/`); to be reshaped as each page is ported
+- `content/blogposts.ts` — blog post metadata (date, en/de title and description); `content/<lang>/blogposts/<id>.md` — post text, first heading = `<h1>`
+- `content/<lang>/projects/`, `content/<lang>/global.json` — carried over from the Next.js site, still to be ported
 - `public/` — static files
 
 Run `npx remix doctor` after structural or configuration changes.

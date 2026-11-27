@@ -9,5 +9,7 @@ export const routes = route({
 	// joining it with a child inserts a slash ("/(/:lang)/blog" needs "//blog").
 	pages: {
 		home: get("/(:lang)"),
+		blog: get("/(:lang/)blog"),
+		post: get("/(:lang/)blog/:id"),
 	},
 })

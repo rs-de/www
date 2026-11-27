@@ -1,8 +1,11 @@
 import { createController } from "remix/router"
 
+import { findPost } from "../../data/blog.ts"
 import { i18n } from "../../middleware/i18n.ts"
 import { routes } from "../../routes.ts"
 import { Document } from "../../ui/document.tsx"
+import { BlogIndexPage } from "./blog-index-page.tsx"
+import { BlogPostPage } from "./blog-post-page.tsx"
 import { HomePage } from "./home-page.tsx"
 
 export default createController(routes.pages, {
@@ -13,6 +16,24 @@ export default createController(routes.pages, {
 			return context.render(
 				<Document lang={lang} prefix={prefix} currentPath="/">
 					<HomePage lang={lang} />
+				</Document>,
+			)
+		},
+		blog(context) {
+			const { lang, prefix } = context.i18n
+			return context.render(
+				<Document lang={lang} prefix={prefix} currentPath="/blog">
+					<BlogIndexPage lang={lang} prefix={prefix} />
+				</Document>,
+			)
+		},
+		post(context) {
+			const { lang, prefix } = context.i18n
+			const post = findPost(lang, context.params.id)
+			if (!post) return new Response("Not Found", { status: 404 })
+			return context.render(
+				<Document lang={lang} prefix={prefix} title={post.title}>
+					<BlogPostPage lang={lang} post={post} />
 				</Document>,
 			)
 		},

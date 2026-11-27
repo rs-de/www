@@ -1,5 +1,6 @@
 import type { Handle } from "remix/component"
 
+import { routes } from "../routes.ts"
 import { createTranslator, type Lang, localePath } from "../utils/i18n.ts"
 
 export interface NavbarProps {
@@ -20,7 +21,7 @@ export function Navbar(handle: Handle<NavbarProps>) {
 
 		return (
 			<nav class="app-nav">
-				<a href={localePath(prefix, "/")}>
+				<a href={routes.pages.home.href({ lang: prefix })}>
 					<div class="app-nav__brand-row">
 						<img
 							class="app-nav__logo"
@@ -56,7 +57,10 @@ export function Navbar(handle: Handle<NavbarProps>) {
 					</svg>
 				</button>
 				<div id={MENU_ID} class="app-nav__menu" popover="auto">
-					<a href={localePath(prefix, "/blog")} aria-current={current("/blog")}>
+					<a
+						href={routes.pages.blog.href({ lang: prefix })}
+						aria-current={current("/blog")}
+					>
 						Blog
 					</a>
 					<a
