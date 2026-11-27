@@ -1,70 +1,31 @@
-Static generated web site (SSG) based on Next.js.
+# www
 
-## Development
+A minimal Remix application starter with a home page.
 
-### Prerequisites
+## Starter Shape
 
-git and node installed
+- `app/actions/controller.tsx` owns the top-level route actions.
+- `app/actions/home-page.tsx` and `app/actions/document.tsx` render the route-owned starter UI.
+- `app/actions/public/` contains the browser runtime entry and interactive prompt button.
+- `app/routes.ts` defines the shared route contract used by server and browser modules for type-safe hrefs.
+- `app/router.ts` wires routes to handlers and installs the standard Remix component renderer used by actions.
+- `app/assets.ts` owns the server-side asset pipeline used by the asset route and render middleware.
+- Root `public/` contains static files served unchanged from the app root.
 
-### Installation
+## Growing The App
 
-Go to shell, change into your projects directory (e.g ~/dev):
+- Put top-level route actions in `app/actions/controller.tsx`.
+- Add `app/actions/<route-key>/controller.tsx` when a nested route map needs its own actions or middleware.
+- Add directories like `app/data/` or `test/` when the app actually needs them.
+- Move shared UI into `app/ui/` once more than one route needs it.
 
-```bash
-mkdir -p rs-de && cd rs-de
-```
+## Commands
 
-Clone the repo and install dependencies:
-
-```bash
-git clone https://github.com/rs-de/www && cd www && npm i
-```
-
-Run development server:
-
-```bash
+```sh
+npm i
 npm run dev
+npm run hmr
+npm run start
+npm test
+npm run typecheck
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Docker image local testing
-
-do
-Prerequisites: Docker client installed and docker daemon is running
-
-Build it
-
-```
-docker build -t rs-de-www:latest  .
-```
-
-Run it
-
-```
-docker compose up
-```
-
-## Deployment
-
-### From local machine
-
-#### Prerequisites
-
-- [flyctl](https://fly.io/docs/flyctl/) installed and logged in by `flyctl auth login`
-
-#### Deploy
-
-In project-root directory run:
-
-```bash
-flyctl deploy .
-```
-
-### CI/CD
-
-Deployed automatically by github action on push to main branch.
-
-## References
-
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).

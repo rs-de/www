@@ -1,0 +1,11 @@
+# Build Diary — www (rushsoft.de)
+
+Pre-diary: the Next.js 16 site (2023–2025) lives in `main`'s history; this
+diary starts with its Remix 3 rebuild on the `remix3` branch.
+Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
+   `ln -s ../../.agents/skills/remix .claude/skills/remix`
+
+---
+
+1. Replace Next.js site with Remix 3 scaffold; keep content and used images
+   `git switch -c remix3 && git rm <next app> && npx remix@3.3.0 new (copied in)`
