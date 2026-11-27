@@ -15,3 +15,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 3. Add Biome as linter/formatter with VSCode integration
    `(add @biomejs/biome, biome.json, .vscode/settings.json, check scripts)`
+
+4. Add CLAUDE.md with diary workflow, ports, rebuild status; fix AGENTS.md
+   `(create CLAUDE.md, update AGENTS.md + README.md npm → pnpm, drop demo refs)`

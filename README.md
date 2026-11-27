@@ -1,12 +1,12 @@
-# www
+# www — rushsoft.de
 
-A minimal Remix application starter with a home page.
+Homepage of Jochen Probst (https://www.rushsoft.de), built with Remix 3. Being rebuilt from Next.js on the `remix3` branch — see `CLAUDE.md` and `diary.md`.
 
 ## Starter Shape
 
 - `app/actions/controller.tsx` owns the top-level route actions.
-- `app/actions/home-page.tsx` and `app/actions/document.tsx` render the route-owned starter UI.
-- `app/actions/public/` contains the browser runtime entry and interactive prompt button.
+- `app/actions/document.tsx` renders the base HTML shell.
+- `app/actions/public/` contains the browser runtime entry.
 - `app/routes.ts` defines the shared route contract used by server and browser modules for type-safe hrefs.
 - `app/router.ts` wires routes to handlers and installs the standard Remix component renderer used by actions.
 - `app/assets.ts` owns the server-side asset pipeline used by the asset route and render middleware.
@@ -22,10 +22,10 @@ A minimal Remix application starter with a home page.
 ## Commands
 
 ```sh
-npm i
-npm run dev
-npm run hmr
-npm run start
-npm test
-npm run typecheck
+pnpm install
+pnpm dev
+pnpm hmr
+pnpm start
+pnpm test
+pnpm typecheck
 ```
