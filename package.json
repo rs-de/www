@@ -7,7 +7,10 @@
 		"hmr": "NODE_ENV=development node hmr.ts",
 		"start": "NODE_ENV=production node --import remix/node-tsx server.ts",
 		"test": "NODE_ENV=test remix test",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"format": "biome format --write .",
+		"lint": "biome lint --write .",
+		"check": "biome check --write ."
 	},
 	"engines": {
 		"node": ">=26"
@@ -17,10 +20,13 @@
 		"remix": "3.3.0"
 	},
 	"devDependencies": {
+		"@biomejs/biome": "^2.6.9",
 		"@types/node": "^26.6.11",
 		"typescript": "7.0.2"
 	},
 	"pnpm": {
-		"onlyBuiltDependencies": ["esbuild"]
+		"onlyBuiltDependencies": [
+			"esbuild"
+		]
 	}
 }

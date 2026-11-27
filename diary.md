@@ -12,3 +12,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 2. Strip scaffold demo, reduce to hello world page
    `(delete home-page.tsx, prompt-button.tsx, favicon.svg; simplify controller.tsx)`
+
+3. Add Biome as linter/formatter with VSCode integration
+   `(add @biomejs/biome, biome.json, .vscode/settings.json, check scripts)`

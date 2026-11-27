@@ -1,8 +1,8 @@
-import type { Handle, RemixNode } from 'remix/component'
-import { css } from 'remix/component'
-import { ImportMap } from 'remix/component/server'
+import type { Handle, RemixNode } from "remix/component"
+import { css } from "remix/component"
+import { ImportMap } from "remix/component/server"
 
-import { scriptEntry } from '../assets.ts'
+import { scriptEntry } from "../assets.ts"
 
 export interface DocumentProps {
 	children?: RemixNode
@@ -10,12 +10,12 @@ export interface DocumentProps {
 	title?: string
 }
 
-const DEFAULT_TITLE = 'Jochen Probst – Web application development'
+const DEFAULT_TITLE = "Jochen Probst – Web application development"
 
 export function Document(handle: Handle<DocumentProps>) {
 	return () => {
-		let { children, head, title = DEFAULT_TITLE } = handle.props
-		let { href, importMap, preloads } = scriptEntry
+		const { children, head, title = DEFAULT_TITLE } = handle.props
+		const { href, importMap, preloads } = scriptEntry
 
 		return (
 			<html lang="en">
