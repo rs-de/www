@@ -281,3 +281,127 @@ describe("error pages", () => {
 		}
 	})
 })
+
+describe("security", () => {
+	it("ships pages without any JavaScript", async () => {
+		const html = await (await get("/en")).text()
+		assert.doesNotMatch(html, /<script/)
+		assert.doesNotMatch(html, /modulepreload/)
+	})
+
+	it("sends a strict CSP and the security headers on pages", async () => {
+		const response = await get("/en")
+		const csp = response.headers.get("Content-Security-Policy") ?? ""
+		assert.match(csp, /default-src 'self'/)
+		assert.match(csp, /script-src 'self' 'nonce-[^']+'/)
+		assert.match(csp, /frame-ancestors 'none'/)
+		assert.match(csp, /object-src 'none'/)
+		assert.doesNotMatch(csp, /unsafe-inline/)
+		assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff")
+		assert.equal(response.headers.get("X-Frame-Options"), "DENY")
+		assert.equal(
+			response.headers.get("Referrer-Policy"),
+			"strict-origin-when-cross-origin",
+		)
+		assert.match(
+			response.headers.get("Permissions-Policy") ?? "",
+			/camera=\(\)/,
+		)
+		assert.equal(response.headers.get("X-XSS-Protection"), null)
+	})
+
+	it("adds the security headers to static files and error pages too", async () => {
+		const favicon = await get("/favicon.ico")
+		assert.equal(favicon.status, 200)
+		assert.equal(favicon.headers.get("X-Content-Type-Options"), "nosniff")
+		const notFound = await get("/no/such/page")
+		assert.equal(notFound.headers.get("X-Frame-Options"), "DENY")
+		assert.match(
+			notFound.headers.get("Content-Security-Policy") ?? "",
+			/default-src/,
+		)
+	})
+
+	it("redirects trailing slashes permanently, never to another host", async () => {
+		const de = await get("/de/")
+		assert.equal(de.status, 301)
+		assert.equal(de.headers.get("Location"), "/de")
+		assert.equal((await get("/blog/?x=1")).headers.get("Location"), "/blog?x=1")
+		// The path //evil.com/ (get("//evil.com/") would parse as a host) must
+		// not turn into a protocol-relative Location: //evil.com.
+		const evil = await get("http://localhost//evil.com/")
+		assert.equal(evil.headers.get("Location"), "/evil.com")
+	})
+})
+
+describe("seo", () => {
+	it("gives each page its title, description, canonical and hreflang links", async () => {
+		const html = await (await get("/de/blog/thank-you-open-source")).text()
+		assert.match(
+			html,
+			/<title>Danke, Open Source! Und wie unterstützen wir es\?<\/title>/,
+		)
+		assert.match(
+			html,
+			/<meta name="description" content="Wie man Open-Source-Projekte unterstützt"/,
+		)
+		assert.match(
+			html,
+			/<link rel="canonical" href="https:\/\/www\.rushsoft\.de\/de\/blog\/thank-you-open-source"/,
+		)
+		assert.match(
+			html,
+			/hreflang="en" href="https:\/\/www\.rushsoft\.de\/en\/blog\/thank-you-open-source"/,
+		)
+		assert.match(
+			html,
+			/hreflang="de" href="https:\/\/www\.rushsoft\.de\/de\/blog\/thank-you-open-source"/,
+		)
+		assert.match(
+			html,
+			/hreflang="x-default" href="https:\/\/www\.rushsoft\.de\/blog\/thank-you-open-source"/,
+		)
+	})
+
+	it("uses the /en canonical for unprefixed English pages", async () => {
+		const html = await (await get("/")).text()
+		assert.match(
+			html,
+			/<link rel="canonical" href="https:\/\/www\.rushsoft\.de\/en"/,
+		)
+		assert.match(
+			html,
+			/<meta name="description" content="Jochen Probst, senior software engineer/,
+		)
+	})
+
+	it("keeps error pages out of the index", async () => {
+		const html = await (await get("/no/such/page")).text()
+		assert.match(html, /<meta name="robots" content="noindex"/)
+		assert.doesNotMatch(html, /rel="canonical"/)
+	})
+
+	it("serves a generated sitemap with every page in both languages", async () => {
+		const response = await get("/sitemap.xml")
+		assert.equal(response.status, 200)
+		assert.match(response.headers.get("Content-Type") ?? "", /application\/xml/)
+		const xml = await response.text()
+		assert.equal(xml.match(/<url>/g)?.length, (5 + 6) * 2)
+		assert.match(
+			xml,
+			/<loc>https:\/\/www\.rushsoft\.de\/de\/blog\/thank-you-open-source<\/loc>\n\s*<lastmod>2020-06-20<\/lastmod>/,
+		)
+		assert.match(xml, /<loc>https:\/\/www\.rushsoft\.de\/en<\/loc>/)
+		assert.match(
+			xml,
+			/hreflang="de" href="https:\/\/www\.rushsoft\.de\/de\/imprint"/,
+		)
+	})
+
+	it("points crawlers to the sitemap", async () => {
+		assert.match(
+			await (await get("/robots.txt")).text(),
+			/Sitemap: https:\/\/www\.rushsoft\.de\/sitemap\.xml/,
+		)
+	})
+})

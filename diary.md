@@ -36,3 +36,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 10. Port imprint and privacy, drop obsolete ODR notice; 404/500 error pages
     `(add pages/legal-pages.tsx, ui/error-page.tsx, error middleware; rm global.json)`
+
+11. SEO and security: no JS in production, CSP nonce, headers, hreflang, sitemap
+    `(add middleware/security.ts, csp(), actions/sitemap.ts; Document meta + path)`

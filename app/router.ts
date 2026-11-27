@@ -1,19 +1,39 @@
+import { csp } from "remix/middleware/csp"
 import { render } from "remix/middleware/render"
 import { staticFiles } from "remix/middleware/static"
 import { createRouter, type RouterContext } from "remix/router"
 
 import controller from "./actions/controller.tsx"
 import pagesController from "./actions/pages/controller.tsx"
-import { assets } from "./assets.ts"
+import { assets, isHmr } from "./assets.ts"
 import { errorPage } from "./middleware/error-page.ts"
+import { noTrailingSlash, securityHeaders } from "./middleware/security.ts"
 import { routes } from "./routes.ts"
 import { errorResponse } from "./ui/error-page.tsx"
 
 export const router = createRouter({
-	// errorPage() must wrap render(): only middleware outside it sees render
-	// failures.
 	middleware: [
+		securityHeaders(),
+		noTrailingSlash(),
+		// Pages ship no scripts, so script-src only matters for `pnpm hmr`,
+		// whose live-reload channel CSP would block — it runs without one.
+		...(isHmr
+			? []
+			: [
+					csp({
+						policy: ({ nonce }) => ({
+							defaultSrc: ["'self'"],
+							scriptSrc: ["'self'", `'nonce-${nonce}'`],
+							objectSrc: ["'none'"],
+							baseUri: ["'self'"],
+							formAction: ["'self'"],
+							frameAncestors: ["'none'"],
+						}),
+					}),
+				]),
 		staticFiles("./public", { index: false }),
+		// errorPage() must wrap render(): only middleware outside it sees
+		// render failures.
 		errorPage(),
 		render({ assets }),
 	],

@@ -5,7 +5,8 @@ const rootDir = process.cwd()
 const nodeEnv = process.env.NODE_ENV ?? "development"
 const isDevelopment = nodeEnv === "development"
 const isProduction = nodeEnv === "production"
-const isHmr = Boolean(isDevelopment && process.env.REMIX_NODE_HMR)
+/** `pnpm hmr`: the only mode that loads JavaScript in the browser. */
+export const isHmr = Boolean(isDevelopment && process.env.REMIX_NODE_HMR)
 
 export const assets = createAssetServer({
 	basePath: "/assets",
@@ -33,6 +34,11 @@ export const assets = createAssetServer({
 	scripts: { loaders: isHmr ? [componentHmr()] : undefined },
 })
 
-export const scriptEntry = await assets.getScriptEntry("app/assets/entry.ts")
+// The site ships no JavaScript: every page is server-rendered HTML and the
+// mobile menu is a native popover. Only `pnpm hmr` loads the Remix browser
+// runtime, for live reloading.
+export const scriptEntry = isHmr
+	? await assets.getScriptEntry("app/assets/entry.ts")
+	: undefined
 
 export const stylesheetHref = await assets.getHref("app/assets/main.css")

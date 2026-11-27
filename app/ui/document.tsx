@@ -2,34 +2,37 @@ import type { Handle, RemixNode } from "remix/component"
 import { ImportMap } from "remix/component/server"
 
 import { scriptEntry, stylesheetHref } from "../assets.ts"
-import type { Lang } from "../utils/i18n.ts"
+import {
+	createTranslator,
+	type Lang,
+	localePath,
+	SUPPORTED_LANGUAGES,
+} from "../utils/i18n.ts"
+import { SITE_ORIGIN } from "../utils/site.ts"
 import { Footer } from "./footer.tsx"
 import { Navbar } from "./navbar.tsx"
 
 export interface DocumentProps {
 	children?: RemixNode
-	head?: RemixNode
 	title?: string
+	description?: string
 	lang: Lang
 	/** The URL's language prefix, kept on every link (see localePath). */
 	prefix: Lang | undefined
-	/** App path of the current page without prefix, e.g. "/blog". */
-	currentPath?: string
+	/**
+	 * App path of the page without language prefix, e.g. "/blog". Drives the
+	 * canonical and hreflang links and the navbar's current entry. Omitted
+	 * for error pages, which get `noindex` instead.
+	 */
+	path?: string
 }
 
-const DEFAULT_TITLE = "Jochen Probst - Web application development"
+const AUTHOR = "Jochen Probst - Web Application Development"
 
 export function Document(handle: Handle<DocumentProps>) {
 	return () => {
-		const {
-			children,
-			head,
-			title = DEFAULT_TITLE,
-			lang,
-			prefix,
-			currentPath,
-		} = handle.props
-		const { href, importMap, preloads } = scriptEntry
+		const { children, title, description, lang, prefix, path } = handle.props
+		const t = createTranslator(lang)
 
 		return (
 			<html lang={lang}>
@@ -37,19 +40,59 @@ export function Document(handle: Handle<DocumentProps>) {
 					<meta charSet="utf-8" />
 					<meta name="viewport" content="width=device-width, initial-scale=1" />
 					<meta name="color-scheme" content="light dark" />
+					<title>
+						{title ?? "Jochen Probst - Web application development"}
+					</title>
+					<meta
+						name="description"
+						content={
+							description ??
+							t(
+								"Jochen Probst, senior software engineer working as freelancer for Web Application Development with JavaScript/TypeScript, React, Node.js and express.",
+							)
+						}
+					/>
+					<meta name="author" content={AUTHOR} />
+					<meta name="publisher" content={AUTHOR} />
+					{path === undefined ? (
+						<meta name="robots" content="noindex" />
+					) : (
+						<>
+							{/* Canonical: the explicit /en or /de URL, as on the old site. */}
+							<link
+								rel="canonical"
+								href={SITE_ORIGIN + localePath(lang, path)}
+							/>
+							{SUPPORTED_LANGUAGES.map((alternate) => (
+								<link
+									rel="alternate"
+									hreflang={alternate}
+									href={SITE_ORIGIN + localePath(alternate, path)}
+								/>
+							))}
+							{/* The unprefixed URL follows the browser's language. */}
+							<link
+								rel="alternate"
+								hreflang="x-default"
+								href={SITE_ORIGIN + path}
+							/>
+						</>
+					)}
 					<link rel="icon" href="/favicon.ico" sizes="any" />
 					<link rel="stylesheet" href={stylesheetHref} />
-					<title>{title}</title>
-					{head}
-					<ImportMap value={importMap} />
-					{preloads.map((preloadHref) => (
-						<link key={preloadHref} rel="modulepreload" href={preloadHref} />
-					))}
-					<script type="module" src={href}></script>
+					{scriptEntry && (
+						<>
+							<ImportMap value={scriptEntry.importMap} />
+							{scriptEntry.preloads.map((href) => (
+								<link rel="modulepreload" href={href} />
+							))}
+							<script type="module" src={scriptEntry.href}></script>
+						</>
+					)}
 				</head>
 				<body>
 					<div class="app-root">
-						<Navbar lang={lang} prefix={prefix} currentPath={currentPath} />
+						<Navbar lang={lang} prefix={prefix} currentPath={path} />
 						<main class="app-main">{children}</main>
 						<Footer lang={lang} prefix={prefix} />
 					</div>

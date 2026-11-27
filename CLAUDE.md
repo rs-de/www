@@ -76,6 +76,9 @@ See `.agents/skills/remix/SKILL.md` (from the Remix 3.3 starter) for the mental 
 - `app/ui/rich-text.tsx` — `rich()` turns `<b>`/`<a>` markers in translated strings into elements
 - `app/ui/error-page.tsx` + `app/middleware/error-page.ts` — `errorResponse(request, 404|500)` in the request's language (no redirect); the middleware sits before `render()` and turns uncaught errors into the 500 page; unmatched URLs use the router's `defaultHandler`
 - `app/actions/pages/legal-pages.tsx` — imprint and privacy, German only (`lang="de"` on /en)
+- `app/middleware/security.ts` — security headers on every response, 301 for trailing slashes; the CSP comes from `csp()` in `router.ts`
+- `app/actions/sitemap.ts` — generated `/sitemap.xml` (every page × en/de, with hreflang alternates)
+- `app/utils/site.ts` — `SITE_ORIGIN` for canonical/hreflang/sitemap URLs
 - `app/ui/document.tsx` — base HTML shell (navbar, main, footer); `app/ui/navbar.tsx`, `app/ui/footer.tsx`
 - `app/assets.ts` — asset server; `app/assets/` — everything browser-reachable: `entry.ts` (browser entry), `main.css`
 - `content/blogposts.ts` — blog post metadata (date, en/de title and description); `content/<lang>/blogposts/<id>.md` — post text, first heading = `<h1>`
@@ -99,7 +102,9 @@ Same file layout and text-keyed `t("English text")` as clockout/shopping-list2 (
 
 - **CSS** — plain `app/assets/main.css`, served by the asset server (minified, prefixed for the browser `target` in `assets.ts` — write unprefixed properties only); Radix UI blue (`--primary-N`) / slate (`--slate-N`) colors as `R G B` custom properties, values taken from the live Next.js site; dark mode follows the OS, deliberately no toggle; no Tailwind, no CSS-in-JS
 - **Assets** — production script/style URLs are content-fingerprinted; reference them only through `assets.ts` (`scriptEntry`, `stylesheetHref`), never as hand-written `/assets/...` paths
-- **No JS where the platform suffices** — e.g. the mobile menu is a native `popover`, the navbar shadow a scroll-driven animation
+- **No JavaScript in production** — pages are server-rendered HTML; the mobile menu is a native `popover`, the navbar shadow a scroll-driven animation. `<Document>` renders the browser runtime (import map, preloads, `app/assets/entry.ts`) only under `pnpm hmr`, for live reload. The first interactive component would bring it back: render `scriptEntry` unconditionally and keep the CSP nonce on it
+- **Security** — strict CSP via `csp()` (nonce, no `unsafe-inline`, `frame-ancestors 'none'`), skipped only under `pnpm hmr` (it would block the reload channel); `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` on every response; HSTS (2 years, `includeSubDomains; preload`, as the old site) in production only
+- **SEO** — every page passes `path` (unprefixed), `title`, `description` to `<Document>`: canonical is the explicit `/en|/de` URL, hreflang en/de plus `x-default` (the unprefixed, negotiated URL); error pages get `noindex`
 - **No extra UI deps** — no component libraries; web standards only
 
 ## Verifying Ported Pages

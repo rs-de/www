@@ -2,6 +2,7 @@ import { get, route } from "remix/routes"
 
 export const routes = route({
 	assets: get("/assets/*path"),
+	sitemap: get("/sitemap.xml"),
 	// Every page takes an optional language prefix: `/blog`, `/en/blog` and
 	// `/de/blog` match the same route (app/middleware/i18n.ts handles it).
 	// Spell it out per pattern — "/(:lang)" for the root, "/(:lang/)<path>"
