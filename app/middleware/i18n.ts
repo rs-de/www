@@ -1,5 +1,6 @@
 import { createContextKey, type Middleware } from "remix/router"
 
+import { errorResponse } from "../ui/error-page.tsx"
 import {
 	createTranslator,
 	DEFAULT_LANG,
@@ -36,7 +37,7 @@ export function i18n(): Middleware<{
 		const param = (context.params as { lang?: string }).lang
 
 		if (param !== undefined && !isLang(param)) {
-			return new Response("Not Found", { status: 404 })
+			return errorResponse(context.request, 404)
 		}
 
 		if (param === undefined) {

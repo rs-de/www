@@ -33,3 +33,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 9. Port projects page: image boxes, shared markdown renderer, static QR SVG
    `(add pages/projects-page.tsx, data/projects.ts, utils/markdown.ts; QR SVG)`
+
+10. Port imprint and privacy, drop obsolete ODR notice; 404/500 error pages
+    `(add pages/legal-pages.tsx, ui/error-page.tsx, error middleware; rm global.json)`

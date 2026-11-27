@@ -12,5 +12,7 @@ export const routes = route({
 		blog: get("/(:lang/)blog"),
 		post: get("/(:lang/)blog/:id"),
 		projects: get("/(:lang/)projects"),
+		imprint: get("/(:lang/)imprint"),
+		privacy: get("/(:lang/)privacy"),
 	},
 })

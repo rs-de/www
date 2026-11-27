@@ -1,7 +1,7 @@
 import type { Handle } from "remix/component"
 
 import { routes } from "../routes.ts"
-import { createTranslator, type Lang, localePath } from "../utils/i18n.ts"
+import { createTranslator, type Lang } from "../utils/i18n.ts"
 
 export interface FooterProps {
 	lang: Lang
@@ -20,8 +20,12 @@ export function Footer(handle: Handle<FooterProps>) {
 				</div>
 				<nav class="app-footer__links" aria-label={t("Footer")}>
 					<a href={routes.pages.blog.href({ lang: prefix })}>Blog</a>
-					<a href={localePath(prefix, "/imprint")}>{t("Imprint")}</a>
-					<a href={localePath(prefix, "/privacy")}>{t("Privacy")}</a>
+					<a href={routes.pages.imprint.href({ lang: prefix })}>
+						{t("Imprint")}
+					</a>
+					<a href={routes.pages.privacy.href({ lang: prefix })}>
+						{t("Privacy")}
+					</a>
 					<a href="mailto:contact@rushsoft.de">{t("Contact")}</a>
 				</nav>
 			</footer>

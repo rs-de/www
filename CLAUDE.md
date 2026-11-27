@@ -73,11 +73,12 @@ See `.agents/skills/remix/SKILL.md` (from the Remix 3.3 starter) for the mental 
 - `app/utils/markdown.ts` — `renderMarkdown()`: `marked` + server-side `highlight.js` for fenced blocks naming a language; external links in a new tab, internal links keep the language prefix
 - `app/data/blog.ts`, `app/data/projects.ts` — render the blog posts / project descriptions once at startup
 - `app/ui/rich-text.tsx` — `rich()` turns `<b>`/`<a>` markers in translated strings into elements
+- `app/ui/error-page.tsx` + `app/middleware/error-page.ts` — `errorResponse(request, 404|500)` in the request's language (no redirect); the middleware sits before `render()` and turns uncaught errors into the 500 page; unmatched URLs use the router's `defaultHandler`
+- `app/actions/pages/legal-pages.tsx` — imprint and privacy, German only (`lang="de"` on /en)
 - `app/ui/document.tsx` — base HTML shell (navbar, main, footer); `app/ui/navbar.tsx`, `app/ui/footer.tsx`
 - `app/assets.ts` — asset server; `app/assets/` — everything browser-reachable: `entry.ts` (browser entry), `main.css`
 - `content/blogposts.ts` — blog post metadata (date, en/de title and description); `content/<lang>/blogposts/<id>.md` — post text, first heading = `<h1>`
 - `content/<lang>/projects/<name>.md` — project descriptions
-- `content/<lang>/global.json` — remaining Next.js UI messages, removed once imprint/privacy are ported
 - `public/img/projects/shopping-list-qr.svg` — static QR code (rebuilt from the live canvas; regenerate when its URL changes)
 - `public/` — static files
 

@@ -2,6 +2,7 @@ import * as assert from "remix/assert"
 import { describe, it } from "remix/test"
 
 import { stylesheetHref } from "../../assets.ts"
+import { errorPage } from "../../middleware/error-page.ts"
 import { router } from "../../router.ts"
 
 function get(path: string, acceptLanguage?: string) {
@@ -207,5 +208,76 @@ describe("projects", () => {
 	it("marks the projects menu entry as the current page", async () => {
 		const html = await (await get("/projects")).text()
 		assert.match(html, /href="\/projects" aria-current="page"/)
+	})
+})
+
+describe("legal pages", () => {
+	it("serves the imprint without the obsolete EU ODR platform notice", async () => {
+		const html = await (await get("/imprint")).text()
+		assert.match(html, /<h1>Impressum<\/h1>/)
+		assert.match(html, /DE361183565/)
+		assert.match(
+			html,
+			/Verbraucherschlichtungsstelle weder verpflichtet noch bereit/,
+		)
+		assert.doesNotMatch(html, /ec\.europa\.eu\/odr|Online-Streitbeilegung/)
+	})
+
+	it("marks the German legal text on English pages, not on German ones", async () => {
+		assert.match(
+			await (await get("/en/privacy")).text(),
+			/<div lang="de" class="prose legal">/,
+		)
+		assert.match(
+			await (await get("/de/privacy")).text(),
+			/<div class="prose legal">/,
+		)
+	})
+
+	it("links imprint and privacy in the footer with the visitor's prefix", async () => {
+		const html = await (await get("/de")).text()
+		assert.match(html, /href="\/de\/imprint"/)
+		assert.match(html, /href="\/de\/privacy"/)
+	})
+})
+
+describe("error pages", () => {
+	it("renders a 404 page for unmatched URLs, in the browser's language", async () => {
+		const response = await get("/no/such/page", "de")
+		assert.equal(response.status, 404)
+		const html = await response.text()
+		assert.match(html, /<html lang="de"/)
+		assert.match(html, /<h1>404 - Seite nicht gefunden<\/h1>/)
+		assert.match(html, /class="app-nav"/)
+	})
+
+	it("uses the URL's language for unknown posts and prefixes", async () => {
+		const post = await get("/de/blog/nope", "en")
+		assert.equal(post.status, 404)
+		assert.match(await post.text(), /404 - Seite nicht gefunden/)
+		const prefix = await get("/fr")
+		assert.equal(prefix.status, 404)
+		assert.match(await prefix.text(), /<h1>404 - Page not found<\/h1>/)
+	})
+
+	it("turns uncaught errors into the 500 page", async () => {
+		const middleware = errorPage()
+		const request = new Request("http://localhost/de/projects")
+		const originalError = console.error
+		console.error = () => {}
+		try {
+			const response = await middleware({ request } as never, () => {
+				throw new Error("boom")
+			})
+			assert.equal(response?.status, 500)
+			const html = await response?.text()
+			assert.match(
+				html ?? "",
+				/<h1>500 - Ein Serverfehler ist aufgetreten<\/h1>/,
+			)
+			assert.doesNotMatch(html ?? "", /boom/)
+		} finally {
+			console.error = originalError
+		}
 	})
 })

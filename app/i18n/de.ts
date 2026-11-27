@@ -1,5 +1,7 @@
 // Generated/maintained by `pnpm i18n:sync` — do not hand-edit keys, only values.
 export const de: Record<string, string> = {
+	"404 - Page not found": "404 - Seite nicht gefunden",
+	"500 - Server-side error occurred": "500 - Ein Serverfehler ist aufgetreten",
 	"<a>Contact</a> me": "<a>Kontaktieren</a> Sie mich!",
 	"B2B platform 2022/23 (not public)":
 		"B2B-Plattform 2022/23 (nicht öffentlich)",

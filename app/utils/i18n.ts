@@ -31,6 +31,23 @@ export function resolveLang(acceptLanguage: string | null): Lang {
 }
 
 /**
+ * Language for a response outside the page routes (error pages): the URL's
+ * prefix when it has a valid one, else the browser's language — never a
+ * redirect.
+ */
+export function langForRequest(request: Request): {
+	lang: Lang
+	prefix: Lang | undefined
+} {
+	const segment = new URL(request.url).pathname.split("/")[1] ?? ""
+	if (isLang(segment)) return { lang: segment, prefix: segment }
+	return {
+		lang: resolveLang(request.headers.get("accept-language")),
+		prefix: undefined,
+	}
+}
+
+/**
  * Prepends the URL language prefix the visitor came in with (none, `en` or
  * `de`) to an app path, so links keep an explicit language choice while
  * unprefixed browsing stays negotiated: `localePath("de", "/blog")` is
