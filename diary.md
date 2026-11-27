@@ -18,3 +18,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 4. Add CLAUDE.md with diary workflow, ports, rebuild status; fix AGENTS.md
    `(create CLAUDE.md, update AGENTS.md + README.md npm → pnpm, drop demo refs)`
+
+5. Layout shell: plain CSS with Radix tokens, navbar with popover menu, footer
+   `(add app/assets/main.css, app/ui/{document,navbar,footer}.tsx; wire stylesheet)`

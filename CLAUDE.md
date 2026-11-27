@@ -60,8 +60,8 @@ See `.agents/skills/remix/SKILL.md` (from the Remix 3.3 starter) for the mental 
 - `app/router.ts` — middleware wiring
 - `app/routes.ts` — route definitions
 - `app/actions/controller.tsx` — top-level route handlers
-- `app/actions/document.tsx` — base HTML shell
-- `app/assets.ts` + `app/actions/public/entry.ts` — asset server and browser entry
+- `app/ui/document.tsx` — base HTML shell (navbar, main, footer); `app/ui/navbar.tsx`, `app/ui/footer.tsx`
+- `app/assets.ts` — asset server; `app/assets/` — everything browser-reachable: `entry.ts` (browser entry), `main.css`
 - `content/` — blog and project markdown and UI messages carried over from the Next.js site, per locale (`en/`, `de/`); to be reshaped as each page is ported
 - `public/` — static files
 
@@ -69,4 +69,11 @@ Run `npx remix doctor` after structural or configuration changes.
 
 ## Design Decisions
 
+- **CSS** — plain `app/assets/main.css`, served by the asset server (minified, prefixed for the browser `target` in `assets.ts` — write unprefixed properties only); Radix UI blue (`--primary-N`) / slate (`--slate-N`) colors as `R G B` custom properties, values taken from the live Next.js site; dark mode follows the OS, deliberately no toggle; no Tailwind, no CSS-in-JS
+- **Assets** — production script/style URLs are content-fingerprinted; reference them only through `assets.ts` (`scriptEntry`, `stylesheetHref`), never as hand-written `/assets/...` paths
+- **No JS where the platform suffices** — e.g. the mobile menu is a native `popover`, the navbar shadow a scroll-driven animation
 - **No extra UI deps** — no component libraries; web standards only
+
+## Verifying Ported Pages
+
+Compare computed styles (not just class names or screenshots) against the live site with Playwright (`@playwright/test` is a devDependency) after each port step — run the comparison script from the project root so the package resolves.

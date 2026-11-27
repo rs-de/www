@@ -11,13 +11,18 @@ export const assets = createAssetServer({
 	basePath: "/assets",
 	rootDir,
 
-	allowFiles: ["app/routes.ts", "app/**/public/**"],
+	// Browser-reachable source lives in app/assets/ (as in shopping-list2 and
+	// clockout); everything else stays server-only.
+	allowFiles: ["app/routes.ts", "app/assets/**"],
 	allowPackages: ["remix"],
 	denyFiles: ["app/**/*.test.*"],
 	sourceMaps: isDevelopment ? "external" : undefined,
 	minify: !isDevelopment,
 	fingerprint: isProduction,
 	watch: isDevelopment,
+	// Oldest browsers supported, same as the sibling apps: newer syntax is
+	// lowered and CSS is vendor-prefixed for them, so write unprefixed CSS.
+	target: { safari: "16", ios: "16", chrome: "109", firefox: "115" },
 	hmr: isHmr
 		? {
 				channel: async () =>
@@ -28,6 +33,6 @@ export const assets = createAssetServer({
 	scripts: { loaders: isHmr ? [componentHmr()] : undefined },
 })
 
-const entry = "app/actions/public/entry.ts"
+export const scriptEntry = await assets.getScriptEntry("app/assets/entry.ts")
 
-export const scriptEntry = await assets.getScriptEntry(entry)
+export const stylesheetHref = await assets.getHref("app/assets/main.css")
