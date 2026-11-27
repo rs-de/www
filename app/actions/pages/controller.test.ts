@@ -68,3 +68,39 @@ describe("language routing", () => {
 		assert.match(response.headers.get("Content-Type") ?? "", /text\/css/)
 	})
 })
+
+describe("home page", () => {
+	const yearsOfJavaScript = new Date().getFullYear() - 2001
+
+	it("renders the English content with years computed per request", async () => {
+		const html = await (await get("/en")).text()
+		assert.match(html, /<h1>I can help you!<\/h1>/)
+		assert.match(html, /<b>TypeScript and React<\/b>/)
+		assert.match(html, new RegExp(`${yearsOfJavaScript}\\+ years`))
+		assert.match(html, /19 years/)
+		assert.match(html, /1 year\)/)
+		assert.match(html, /Theses&nbsp;\(6 months\)|Theses \(6 months\)/)
+		assert.match(
+			html,
+			/href="https:\/\/en\.wikipedia\.org\/wiki\/Mercedes-Benz_Group"/,
+		)
+	})
+
+	it("renders the German content", async () => {
+		const html = await (await get("/de")).text()
+		assert.match(html, /<h1>Ich kann Ihnen helfen!<\/h1>/)
+		assert.match(html, /<b>TypeScript und React<\/b>/)
+		assert.match(html, new RegExp(`${yearsOfJavaScript}\\+ Jahre`))
+		assert.match(html, /seit 2001/)
+		assert.match(html, /1 Jahr\)/)
+		assert.match(html, /Diplomarbeit(&nbsp;| )\(6 Monate\)/)
+		assert.match(
+			html,
+			/<a href="mailto:contact@rushsoft\.de"><b>Kontaktieren<\/b><\/a> Sie mich!/,
+		)
+		assert.match(
+			html,
+			/href="https:\/\/de\.wikipedia\.org\/wiki\/Mercedes-Benz_Group"/,
+		)
+	})
+})

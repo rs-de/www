@@ -24,3 +24,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 6. i18n: browser language via redirect to /de, text-keyed t() with sync check
    `(add app/utils/i18n.ts, app/i18n/de.ts, i18n middleware, scripts/i18n-sync.ts)`
+
+7. Port home page: hero, experience, companies; prose styles; plural via Intl
+   `(add pages/home-page.tsx, ui/rich-text.tsx, prose + home CSS; de.ts strings)`

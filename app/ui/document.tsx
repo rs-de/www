@@ -17,7 +17,7 @@ export interface DocumentProps {
 	currentPath?: string
 }
 
-const DEFAULT_TITLE = "Jochen Probst – Web application development"
+const DEFAULT_TITLE = "Jochen Probst - Web application development"
 
 export function Document(handle: Handle<DocumentProps>) {
 	return () => {

@@ -96,6 +96,10 @@ svg {
 	max-width: 100%;
 }
 
+img {
+	height: auto;
+}
+
 ::selection {
 	color: var(--selection-text);
 	background: var(--selection-bg);
@@ -288,4 +292,171 @@ svg {
 
 .app-footer a:hover {
 	color: rgb(var(--primary-12));
+}
+
+/* ── Prose ─────────────────────────────────────────────────
+   Port of the Tailwind typography plugin's `prose` (and `prose-lg` from
+   1024px) with the site's Radix colors: headings primary-9, links and
+   strong primary-12. :where() keeps these at single-class specificity, so
+   a component class declared later overrides them. */
+
+.prose {
+	width: 100%;
+	max-width: 65ch;
+	color: rgb(var(--slate-12));
+	font-size: 1rem;
+	line-height: 1.75;
+}
+
+.prose :where(p) {
+	margin-block: 1.25em;
+}
+
+.prose :where(a) {
+	color: rgb(var(--primary-12));
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: #6a7282;
+}
+
+.prose :where(strong) {
+	color: rgb(var(--primary-12));
+	font-weight: 600;
+}
+
+.prose :where(h1, h2, h3) {
+	color: rgb(var(--primary-9));
+}
+
+.prose :where(h1) {
+	font-size: 2.25em;
+	font-weight: 800;
+	line-height: 1.1111111;
+	margin: 0 0 0.8888889em;
+}
+
+.prose :where(h2) {
+	font-size: 1.5em;
+	font-weight: 700;
+	line-height: 1.3333333;
+	margin: 2em 0 1em;
+}
+
+.prose :where(h3) {
+	font-size: 1.25em;
+	font-weight: 600;
+	line-height: 1.6;
+	margin: 1.6em 0 0.6em;
+}
+
+@media (min-width: 1024px) {
+	.prose {
+		font-size: 1.125rem;
+		line-height: 1.7777778;
+	}
+
+	.prose :where(p) {
+		margin-block: 1.3333333em;
+	}
+
+	.prose :where(h1) {
+		font-size: 2.6666667em;
+		line-height: 1;
+		margin: 0 0 0.8333333em;
+	}
+
+	.prose :where(h2) {
+		font-size: 1.6666667em;
+		line-height: 1.3333333;
+		margin: 1.8666667em 0 1.0666667em;
+	}
+
+	.prose :where(h3) {
+		font-size: 1.3333333em;
+		line-height: 1.5;
+		margin: 1.6666667em 0 0.6666667em;
+	}
+}
+
+/* Margin resets come after every size variant: at equal specificity a
+   later prose-lg `p` margin would otherwise bring the margins back. */
+.prose :where(h2 + *, h3 + *) {
+	margin-top: 0;
+}
+
+.prose > :where(:first-child) {
+	margin-top: 0;
+}
+
+.prose > :where(:last-child) {
+	margin-bottom: 0;
+}
+
+/* ── Home page ─────────────────────────────────────────── */
+
+.home-hero {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 12px;
+	background: rgb(var(--primary-10));
+}
+
+.home-hero__text {
+	color: #fff;
+}
+
+.home-hero__title {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+}
+
+.home-hero__title h1 {
+	margin: 0;
+	color: #fff;
+}
+
+/* May shrink (as on the Next.js site) so a long heading, e.g. German on a
+   phone, keeps its line count. */
+.home-hero__photo {
+	min-width: 0;
+	margin-block: 32px;
+	border-radius: 9999px;
+}
+
+.home-hero__intro {
+	text-align: justify;
+}
+
+.home-hero__contact b {
+	color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+	.home-hero {
+		background: rgb(var(--primary-3));
+	}
+
+	.home-hero__text {
+		color: rgb(var(--slate-12));
+	}
+
+	.home-hero__contact b {
+		color: rgb(var(--primary-11));
+	}
+}
+
+.home-section {
+	padding: 12px;
+}
+
+.home-tool--retired {
+	color: #99a1af;
+}
+
+.home-company {
+	padding: 4px;
 }
