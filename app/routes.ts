@@ -11,5 +11,6 @@ export const routes = route({
 		home: get("/(:lang)"),
 		blog: get("/(:lang/)blog"),
 		post: get("/(:lang/)blog/:id"),
+		projects: get("/(:lang/)projects"),
 	},
 })

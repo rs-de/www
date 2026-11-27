@@ -629,7 +629,8 @@ img {
 }
 
 .home-hero a,
-.home-section a {
+.home-section a,
+.project__description a {
 	text-decoration-color: #6a7282;
 }
 
@@ -802,4 +803,152 @@ img {
 /* CSS at-rules (@media) in atomDark's at-rule yellow. */
 .language-css .hljs-keyword {
 	color: #f9ee98;
+}
+
+/* ── Projects ──────────────────────────────────────────── */
+
+.projects {
+	margin-block: 8px;
+	padding-inline: 8px;
+}
+
+.projects__list {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 32px;
+}
+
+.project {
+	width: 100%;
+	overflow: hidden;
+	border: 1px solid rgb(var(--primary-6));
+	border-radius: 16px;
+	background-repeat: no-repeat;
+	filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.12));
+}
+
+.project__overlay {
+	height: 100%;
+	overflow: hidden;
+}
+
+.project__content {
+	float: left;
+	width: 100%;
+	height: 100%;
+	padding: 8px;
+	text-align: left;
+}
+
+.prose .project__content h2 {
+	margin-top: 8px;
+}
+
+.project__description > :first-child {
+	margin-top: 0;
+}
+
+.project__qr {
+	margin: 0 auto;
+}
+
+/* Shopping list: image on top on phones, text flowing right of it above. */
+.project--shopping-list {
+	background-image: url("/img/projects/shopping-list-visual.webp");
+	background-size: contain;
+}
+
+.project--shopping-list .project__overlay {
+	background-image: linear-gradient(transparent 0%, rgb(var(--primary-2)) 25%);
+}
+
+.project--shopping-list .project__image-space {
+	height: 320px;
+}
+
+.prose .project--shopping-list .project__content h2 {
+	margin-top: 0;
+}
+
+/* This site: screenshot top right, text flowing left of it. */
+.project--this-site {
+	background-image: url("/img/projects/rushsoft-de-visual.png");
+	background-size: contain;
+	background-position: top right;
+}
+
+.project--this-site .project__overlay {
+	background-image: linear-gradient(
+		rgb(var(--primary-2) / 0.6) 0%,
+		rgb(var(--primary-2)) 20%
+	);
+}
+
+.project--this-site .project__content {
+	float: right;
+}
+
+.project--this-site .project__image-space {
+	height: 50px;
+}
+
+/* B2B platform: padlock top left at every size. */
+.project--b2b {
+	background-image: url("/img/projects/padlock.png");
+}
+
+.project--b2b .project__overlay {
+	background-image: linear-gradient(
+		to right bottom,
+		transparent 0%,
+		rgb(var(--primary-2)) 40%
+	);
+}
+
+.project--b2b .project__image-space {
+	float: left;
+	width: 175px;
+	height: 230px;
+}
+
+@media (min-width: 640px) {
+	.project__content {
+		padding: 16px;
+	}
+
+	.project--shopping-list {
+		background-size: auto;
+	}
+
+	.project--shopping-list .project__overlay {
+		background-image: linear-gradient(
+			to right bottom,
+			transparent 0%,
+			rgb(var(--primary-2)) 35%
+		);
+	}
+
+	.project--shopping-list .project__image-space {
+		float: left;
+		width: 255px;
+	}
+
+	.project--this-site {
+		background-size: auto;
+	}
+
+	.project--this-site .project__overlay {
+		background-image: linear-gradient(
+			to left bottom,
+			transparent 0%,
+			rgb(var(--primary-2)) 35%
+		);
+	}
+
+	.project--this-site .project__image-space {
+		float: right;
+		width: 290px;
+		height: 340px;
+	}
 }

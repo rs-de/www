@@ -7,6 +7,7 @@ import { Document } from "../../ui/document.tsx"
 import { BlogIndexPage } from "./blog-index-page.tsx"
 import { BlogPostPage } from "./blog-post-page.tsx"
 import { HomePage } from "./home-page.tsx"
+import { ProjectsPage } from "./projects-page.tsx"
 
 export default createController(routes.pages, {
 	middleware: [i18n()],
@@ -34,6 +35,14 @@ export default createController(routes.pages, {
 			return context.render(
 				<Document lang={lang} prefix={prefix} title={post.title}>
 					<BlogPostPage lang={lang} post={post} />
+				</Document>,
+			)
+		},
+		projects(context) {
+			const { lang, prefix } = context.i18n
+			return context.render(
+				<Document lang={lang} prefix={prefix} currentPath="/projects">
+					<ProjectsPage lang={lang} prefix={prefix} />
 				</Document>,
 			)
 		},

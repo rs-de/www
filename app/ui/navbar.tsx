@@ -1,7 +1,7 @@
 import type { Handle } from "remix/component"
 
 import { routes } from "../routes.ts"
-import { createTranslator, type Lang, localePath } from "../utils/i18n.ts"
+import { createTranslator, type Lang } from "../utils/i18n.ts"
 
 export interface NavbarProps {
 	lang: Lang
@@ -64,7 +64,7 @@ export function Navbar(handle: Handle<NavbarProps>) {
 						Blog
 					</a>
 					<a
-						href={localePath(prefix, "/projects")}
+						href={routes.pages.projects.href({ lang: prefix })}
 						aria-current={current("/projects")}
 					>
 						{t("Projects")}

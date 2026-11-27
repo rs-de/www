@@ -1,0 +1,84 @@
+import { type Handle, type RemixNode, unsafeHTML } from "remix/component"
+
+import { type ProjectName, projectDescription } from "../../data/projects.ts"
+import { createTranslator, type Lang } from "../../utils/i18n.ts"
+
+export interface ProjectsPageProps {
+	lang: Lang
+	prefix: Lang | undefined
+}
+
+export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
+	return () => {
+		const { lang, prefix } = handle.props
+		const t = createTranslator(lang)
+
+		// Each box: an anchor, a background image the text flows around (via
+		// a floated spacer of the image's size) and a gradient over it.
+		const project = (
+			anchor: string,
+			variant: string,
+			title: string,
+			name: ProjectName,
+			extra?: RemixNode,
+		) => (
+			<>
+				<a href={`#${anchor}`} id={anchor}>
+					#
+				</a>
+				<section class={`project project--${variant}`}>
+					<div class="project__overlay">
+						<div class="project__content">
+							<div class="project__image-space" />
+							<h2>{title}</h2>
+							<div
+								class="project__description"
+								innerHTML={unsafeHTML(projectDescription(lang, prefix, name))}
+							/>
+							{extra}
+						</div>
+					</div>
+				</section>
+			</>
+		)
+
+		return (
+			<div class="prose projects">
+				<h1>{t("Projects")}</h1>
+				<div class="projects__list">
+					{project(
+						"2023-3",
+						"shopping-list",
+						t("Shopping-list App (2023)"),
+						"2023-shopping-list-pwa",
+						<img
+							class="project__qr"
+							src="/img/projects/shopping-list-qr.svg"
+							alt={t("QR code linking to the shopping-list app")}
+							width={128}
+							height={128}
+						/>,
+					)}
+					{project(
+						"2023-2",
+						"this-site",
+						t("Creation of this site (2023)"),
+						"2023-rushsoft-de",
+					)}
+					{project(
+						"2023-1",
+						"b2b",
+						t("B2B platform 2022/23 (not public)"),
+						"2022-shop-relaunch",
+					)}
+					{project(
+						"2021",
+						"system-update",
+						t("Security driven System update (2021)"),
+						"2021-containerize-and-update",
+					)}
+				</div>
+			</div>
+		)
+	}
+}

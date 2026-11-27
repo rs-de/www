@@ -30,3 +30,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 8. Port blog: markdown via marked, server-side highlight.js, German metadata
    `(add data/blog.ts, pages/blog-*.tsx, content/blogposts.ts; prose/code CSS)`
+
+9. Port projects page: image boxes, shared markdown renderer, static QR SVG
+   `(add pages/projects-page.tsx, data/projects.ts, utils/markdown.ts; QR SVG)`

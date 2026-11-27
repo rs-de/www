@@ -1,8 +1,11 @@
 // Generated/maintained by `pnpm i18n:sync` — do not hand-edit keys, only values.
 export const de: Record<string, string> = {
 	"<a>Contact</a> me": "<a>Kontaktieren</a> Sie mich!",
+	"B2B platform 2022/23 (not public)":
+		"B2B-Plattform 2022/23 (nicht öffentlich)",
 	"Companies I worked for": "Für diese Firmen habe ich gearbeitet",
 	Contact: "Kontakt",
+	"Creation of this site (2023)": "Entwicklung dieser Seite (2023)",
 	Footer: "Fußzeile",
 	"Frontend frameworks": "Frontend frameworks",
 	"I can help you!": "Ich kann Ihnen helfen!",
@@ -16,7 +19,12 @@ export const de: Record<string, string> = {
 	Privacy: "Datenschutz",
 	"Programming languages": "Programmiersprachen",
 	Projects: "Projekte",
+	"QR code linking to the shopping-list app":
+		"QR-Code mit dem Link zur Einkaufslisten-App",
 	"Read more": "Weiterlesen",
+	"Security driven System update (2021)":
+		"Sicherheitsgetriebenes System-Update (2021)",
+	"Shopping-list App (2023)": "Einkaufslisten-App (2023)",
 	"Since this year": "Seit diesem Jahr",
 	"The text on this page was translated automatically by DeepL. The result is unchanged for documentation purposes. Here is the link to the original (I find it easier to write IT blogs in English): <a>English version</a>. Amazing: comments in code blocks were translated too, (mostly) without changing the code.":
 		"Der Text auf dieser Seite wurde automatisch von DeepL übersetzt. Das Ergebnis ist zum Zweck der Dokumentation unverändert. Hier der Link zum Original (Ich finde es einfacher IT blogs auf englisch zu schreiben): <a>englische Version</a>. Erstaunlich: Kommentare in Codeblöcken wurden auch übersetzt, ohne den Code zu verändern (weitestgehend).",

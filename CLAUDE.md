@@ -70,12 +70,15 @@ See `.agents/skills/remix/SKILL.md` (from the Remix 3.3 starter) for the mental 
 - `app/actions/pages/controller.tsx` — every page route; carries the i18n middleware
 - `app/middleware/i18n.ts` — per-request `lang`/`prefix`/`t` on `context.i18n`, `/de` redirect
 - `app/utils/i18n.ts` + `app/i18n/de.ts` + `scripts/i18n-sync.ts` — i18n core, generated German dictionary, sync/check script
-- `app/data/blog.ts` — renders the blog markdown once at startup (`marked`, `highlight.js` for fenced blocks naming a language)
+- `app/utils/markdown.ts` — `renderMarkdown()`: `marked` + server-side `highlight.js` for fenced blocks naming a language; external links in a new tab, internal links keep the language prefix
+- `app/data/blog.ts`, `app/data/projects.ts` — render the blog posts / project descriptions once at startup
 - `app/ui/rich-text.tsx` — `rich()` turns `<b>`/`<a>` markers in translated strings into elements
 - `app/ui/document.tsx` — base HTML shell (navbar, main, footer); `app/ui/navbar.tsx`, `app/ui/footer.tsx`
 - `app/assets.ts` — asset server; `app/assets/` — everything browser-reachable: `entry.ts` (browser entry), `main.css`
 - `content/blogposts.ts` — blog post metadata (date, en/de title and description); `content/<lang>/blogposts/<id>.md` — post text, first heading = `<h1>`
-- `content/<lang>/projects/`, `content/<lang>/global.json` — carried over from the Next.js site, still to be ported
+- `content/<lang>/projects/<name>.md` — project descriptions
+- `content/<lang>/global.json` — remaining Next.js UI messages, removed once imprint/privacy are ported
+- `public/img/projects/shopping-list-qr.svg` — static QR code (rebuilt from the live canvas; regenerate when its URL changes)
 - `public/` — static files
 
 Run `npx remix doctor` after structural or configuration changes.

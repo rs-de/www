@@ -1,39 +1,8 @@
 import { readFileSync } from "node:fs"
 
-import hljs from "highlight.js/lib/core"
-import bash from "highlight.js/lib/languages/bash"
-import css from "highlight.js/lib/languages/css"
-import typescript from "highlight.js/lib/languages/typescript"
-import { Marked } from "marked"
-
 import { BLOGPOSTS } from "../../content/blogposts.ts"
 import type { Lang } from "../utils/i18n.ts"
-
-// Only the languages the posts use; a fenced block naming another language
-// falls back to a plain block, like a block without a language.
-hljs.registerLanguage("bash", bash)
-hljs.registerLanguage("css", css)
-hljs.registerLanguage("typescript", typescript)
-
-const escapeHtml = (text: string) =>
-	text.replace(
-		/[&<>"]/g,
-		(c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c,
-	)
-
-const marked = new Marked({
-	renderer: {
-		code({ text: source, lang }) {
-			// A trailing newline would render as an extra empty line.
-			const text = source.replace(/\n$/, "")
-			if (lang && hljs.getLanguage(lang)) {
-				const { value } = hljs.highlight(text, { language: lang })
-				return `<pre class="code-highlighted"><code class="hljs language-${lang}">${value}</code></pre>\n`
-			}
-			return `<pre><code>${escapeHtml(text)}</code></pre>\n`
-		},
-	},
-})
+import { renderMarkdown } from "../utils/markdown.ts"
 
 export interface BlogPost {
 	id: string
@@ -70,7 +39,7 @@ function render(meta: (typeof BLOGPOSTS)[number], lang: Lang): BlogPost {
 		title: meta.title[lang],
 		description: meta.description[lang],
 		heading,
-		html: marked.parse(body, { async: false }),
+		html: renderMarkdown(body),
 	}
 }
 

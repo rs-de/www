@@ -169,3 +169,43 @@ describe("blog", () => {
 		assert.equal((await get("/de/blog/nope")).status, 404)
 	})
 })
+
+describe("projects", () => {
+	it("renders the four projects with the static QR code", async () => {
+		const html = await (await get("/projects")).text()
+		assert.match(html, /<h1>Projects<\/h1>/)
+		for (const anchor of ["2023-3", "2023-2", "2023-1", "2021"]) {
+			assert.match(
+				html,
+				new RegExp(`<a href="#${anchor}" id="${anchor}">#</a>`),
+			)
+		}
+		assert.match(html, /<h2>Shopping-list App \(2023\)<\/h2>/)
+		assert.match(
+			html,
+			/<img src="\/img\/projects\/shopping-list-qr\.svg" alt="QR code linking to the shopping-list app" width="128" height="128" class="project__qr" \/>/,
+		)
+		assert.match(
+			html,
+			/<a href="https:\/\/nextjs\.org\/" target="_blank" rel="noopener noreferrer">Next\.js<\/a>/,
+		)
+		assert.match(html, /<a href="\/blog\/web-app-quality-assurance">blog<\/a>/)
+	})
+
+	it("keeps the language prefix on internal links and translates headings", async () => {
+		const html = await (await get("/de/projects")).text()
+		assert.match(html, /<h1>Projekte<\/h1>/)
+		assert.match(html, /<h2>Entwicklung dieser Seite \(2023\)<\/h2>/)
+		assert.match(html, /<h2>B2B-Plattform 2022\/23 \(nicht öffentlich\)<\/h2>/)
+		assert.match(html, /href="\/de\/blog\/web-app-quality-assurance"/)
+		assert.match(
+			await (await get("/en/projects")).text(),
+			/href="\/en\/blog\/web-app-quality-assurance"/,
+		)
+	})
+
+	it("marks the projects menu entry as the current page", async () => {
+		const html = await (await get("/projects")).text()
+		assert.match(html, /href="\/projects" aria-current="page"/)
+	})
+})
