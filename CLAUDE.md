@@ -18,7 +18,7 @@ The site is being rebuilt from Next.js to Remix 3 on the `remix3` branch. `main`
 Collected for the content refresh (deliberately unchanged in the port):
 
 - Home: "Github Copilot X" (renamed), Atom link (atom.io is gone), "Theses" → "Thesis", tools/frameworks list predates 2024, no AI tooling
-- Projects: newest is 2023; shopping-list2 and clockout are missing; the shopping-list text still says "built with Next.js" (it ended on Remix 1) and links the legacy Vercel app
+- Projects: newest is 2023; shopping-list2 and clockout are missing; the shopping-list text still says "built with Next.js" (it ended on Remix 1)
 - Blog: DeepL titles like "Bauchgefühl schätzt"; German notice box was meant to be yellow (its Tailwind classes never existed, so it is grey)
 - Privacy: generic boilerplate — covers donations and a contact form that don't exist, doesn't mention hosting on Fly.io (IP addresses/server logs); needs a legal update
 

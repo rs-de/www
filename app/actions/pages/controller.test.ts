@@ -184,6 +184,7 @@ describe("projects", () => {
 		assert.match(html, /<h2>Shopping-list App \(2023\)<\/h2>/)
 		// The QR code pointed to the legacy app, which is archived.
 		assert.doesNotMatch(html, /shopping-list-qr|QR[ -]?[Cc]ode/)
+		assert.doesNotMatch(html, /shopping-list-eta\.vercel\.app/)
 		assert.match(
 			html,
 			/<a href="https:\/\/nextjs\.org\/" target="_blank" rel="noopener noreferrer">Next\.js<\/a>/,
