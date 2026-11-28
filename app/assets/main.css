@@ -915,10 +915,6 @@ img {
 	margin-top: 0;
 }
 
-.project__qr {
-	margin: 0 auto;
-}
-
 /* Shopping list: image on top on phones, text flowing right of it above. */
 .project--shopping-list {
 	background-image: url("/img/projects/shopping-list-visual.webp");

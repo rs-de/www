@@ -33,8 +33,6 @@ export const de: Record<string, string> = {
 	"Programming languages": "Programmiersprachen",
 	Projects: "Projekte",
 	"Projects - Jochen Probst": "Projekte - Jochen Probst",
-	"QR code linking to the shopping-list app":
-		"QR-Code mit dem Link zur Einkaufslisten-App",
 	"Read more": "Weiterlesen",
 	"Security driven System update (2021)":
 		"Sicherheitsgetriebenes System-Update (2021)",

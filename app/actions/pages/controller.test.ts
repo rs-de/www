@@ -172,7 +172,7 @@ describe("blog", () => {
 })
 
 describe("projects", () => {
-	it("renders the four projects with the static QR code", async () => {
+	it("renders the four projects", async () => {
 		const html = await (await get("/projects")).text()
 		assert.match(html, /<h1>Projects<\/h1>/)
 		for (const anchor of ["2023-3", "2023-2", "2023-1", "2021"]) {
@@ -182,10 +182,8 @@ describe("projects", () => {
 			)
 		}
 		assert.match(html, /<h2>Shopping-list App \(2023\)<\/h2>/)
-		assert.match(
-			html,
-			/<img src="\/img\/projects\/shopping-list-qr\.svg" alt="QR code linking to the shopping-list app" width="128" height="128" class="project__qr" \/>/,
-		)
+		// The QR code pointed to the legacy app, which is archived.
+		assert.doesNotMatch(html, /shopping-list-qr|QR[ -]?[Cc]ode/)
 		assert.match(
 			html,
 			/<a href="https:\/\/nextjs\.org\/" target="_blank" rel="noopener noreferrer">Next\.js<\/a>/,
@@ -202,6 +200,18 @@ describe("projects", () => {
 		assert.match(
 			await (await get("/en/projects")).text(),
 			/href="\/en\/blog\/web-app-quality-assurance"/,
+		)
+	})
+
+	it("links the archived source of the old shopping-list app", async () => {
+		const html = await (await get("/en/projects")).text()
+		assert.match(
+			html,
+			/<a href="https:\/\/github\.com\/rs-de\/shopping-list\/tree\/remix-v1-final" target="_blank" rel="noopener noreferrer">browse on GitHub<\/a>/,
+		)
+		assert.match(
+			html,
+			/href="https:\/\/github\.com\/rs-de\/shopping-list\/archive\/refs\/tags\/remix-v1-final\.zip"/,
 		)
 	})
 

@@ -1,4 +1,4 @@
-import { type Handle, type RemixNode, unsafeHTML } from "remix/component"
+import { type Handle, unsafeHTML } from "remix/component"
 
 import { type ProjectName, projectDescription } from "../../data/projects.ts"
 import { createTranslator, type Lang } from "../../utils/i18n.ts"
@@ -20,7 +20,6 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 			variant: string,
 			title: string,
 			name: ProjectName,
-			extra?: RemixNode,
 		) => (
 			<>
 				<a href={`#${anchor}`} id={anchor}>
@@ -35,7 +34,6 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 								class="project__description"
 								innerHTML={unsafeHTML(projectDescription(lang, prefix, name))}
 							/>
-							{extra}
 						</div>
 					</div>
 				</section>
@@ -51,13 +49,6 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 						"shopping-list",
 						t("Shopping-list App (2023)"),
 						"2023-shopping-list-pwa",
-						<img
-							class="project__qr"
-							src="/img/projects/shopping-list-qr.svg"
-							alt={t("QR code linking to the shopping-list app")}
-							width={128}
-							height={128}
-						/>,
 					)}
 					{project(
 						"2023-2",
