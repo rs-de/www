@@ -1,32 +1,19 @@
 # www Agent Guide
 
-This app was scaffolded with `remix new`. Use these conventions when continuing to build it out.
+Homepage of Jochen Probst (rushsoft.de), a Remix 3 app. Project conventions, layout, language handling and design decisions live in `CLAUDE.md`; the build history in `diary.md`.
 
 ## Commands
 
 ```sh
 pnpm install
-pnpm dev
-pnpm hmr
-pnpm start
-pnpm test
+pnpm dev            # dev server (port 44300), restarts on change
+pnpm hmr            # dev server with live server + browser updates
+pnpm start          # production mode, no separate build step
+pnpm test           # full gate: test:unit && test:e2e && test:quality
 pnpm typecheck
+pnpm check          # Biome + i18n check
 ```
-
-Use `pnpm hmr` for live server and browser updates; `pnpm dev` only watches and restarts the server. `pnpm start` runs in production mode without a separate build step.
 
 ## Building Features
 
-Refer to ./.agents/skills/remix/SKILL.md for the Remix mental model and how to find guides and API READMEs through `node_modules/remix/INDEX.md`.
-
-## Starter Layout
-
-- `app/routes.ts` defines the shared route contract used by server and browser modules for type-safe hrefs
-- `app/router.ts` wires routes to controllers and installs the standard Remix component renderer used by actions
-- Put top-level route actions in `app/actions/controller.tsx`; add `app/actions/<route-key>/controller.tsx` for nested route maps. `app/actions/controller.test.ts` is the root controller's router smoke test
-- `app/actions/document.tsx` renders the base HTML shell
-- `app/actions/public/` contains the browser runtime entry
-- `app/assets.ts` owns the server-side asset pipeline used by the asset route and render middleware
-- Root `public/` contains static files served unchanged from the app root
-
-This starter intentionally begins small; add directories like `app/data/`, `app/middleware/`, `app/ui/`, and `test/` only when you need them.
+Refer to ./.agents/skills/remix/SKILL.md for the Remix mental model and how to find guides and API READMEs through `node_modules/remix/INDEX.md`. The file layout is listed under "Layout" in `CLAUDE.md`.
