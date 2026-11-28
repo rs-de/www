@@ -2,7 +2,7 @@ node_modules/
 tmp/
 .DS_Store
 
-# local secrets (DeepL key for the translation script)
+# local secrets — never commit
 .env
 .env*.local
 
