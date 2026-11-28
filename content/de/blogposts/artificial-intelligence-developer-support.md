@@ -2,15 +2,15 @@
 
 Die Verwendung neuer Dinge in Nebenprojekten ist ein guter Weg, um zu lernen. In diesem Beitrag werde ich die Verwendung von [Github Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) (GCC) bei der Implementierung einiger Funktionen auf meiner Website dokumentieren.
 
-### Kontext
+## Kontext
 
 Auf meiner persönlichen Website gibt es Blogbeiträge, die im [markdown](https://en.wikipedia.org/wiki/Markdown) Format geschrieben sind. Da technische IT-Dokumente stark von der englischen Sprache beeinflusst sind, ist es einfacher, solche Dokumente in Englisch zu schreiben. Aber um den nicht Englisch sprechenden Nutzern gegenüber höflich zu sein, warum nicht solche Inhalte in anderen Sprachen anbieten? Also habe ich beschlossen, auch übersetzte Versionen anzubieten.
 
-### Das MVP (minimum viable product)
+## Das MVP (minimum viable product)
 
 Einige Dokumente, die in Englisch geschrieben und in Markdown formatiert sind, sollten automatisch in eine bestimmte Anzahl von Sprachen übersetzt werden.
 
-### Entwicklungskonzept zur Erstellung des MVP
+## Entwicklungskonzept zur Erstellung des MVP
 
 1. Nachschlagen von Markdown-Dateien im angegebenen Verzeichnis
 1. Nachschlagen der Zielsprachen, in die die Dateien übersetzt werden sollen
@@ -18,15 +18,15 @@ Einige Dokumente, die in Englisch geschrieben und in Markdown formatiert sind, s
 1. Speichern Sie die übersetzten Dateien in einem bestimmten Verzeichnis
 1. Verwenden Sie die übersetzten Versionen auf der Website
 
-### Implementierung mit Unterstützung von GCC und [DeepL api](https://www.deepl.com/pro-api)
+## Implementierung mit Unterstützung von GCC und [DeepL api](https://www.deepl.com/pro-api)
 
 Zum Zeitpunkt der Erstellung dieses Beitrags war GCC in der Vorschau und nur für [VSCode Insider](https://code.visualstudio.com/insiders/) verfügbar.
 
-#### Übersetzung mit DeepL api
+### Übersetzung mit DeepL api
 
 Das Herzstück des MVP ist die Übersetzung der Markdown-Dateien, also fangen wir an und erstellen ein Skript dafür:
 
-##### **translate-documents.ts**
+#### **translate-documents.ts**
 
 ```
 
@@ -137,7 +137,7 @@ Verrückt, oder? Der GCC hat sogar ein Beispiel für die Verwendung der von ihm 
 Als Nächstes musste die Mischung aus synchronem und asynchronem Code korrigiert werden, da ein synchroner Aufruf
 die Ereignisschleife blockiert und vermieden werden sollte. Also habe ich GCC angewiesen, die Funktion asynchron zu machen, und voila, GCC hat es getan.
 
-#### Funktioniert die Übersetzungsfunktion?
+### Funktioniert die Übersetzungsfunktion?
 
 Die kurze Antwort: nein. Folgende Probleme traten auf:
 
@@ -182,7 +182,7 @@ async Funktion translateMarkdownDocument(
 }
 ```
 
-### Schlussfolgerung
+## Schlussfolgerung
 
 Erstens:_ Ich werde weiterhin GCC verwenden. Es scheint Zeit zu sparen, zumindest weil man
 Beispielen und Hinweisen so nah am Code ist.  

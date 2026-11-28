@@ -32,6 +32,10 @@
 	--selection-text: #fff;
 	--selection-bg: #1e2939;
 
+	/* Headings: one Radix step darker than the brand blue in light mode for
+	   WCAG AA contrast (4.7:1); primary-9 already passes on dark. */
+	--heading: var(--primary-11);
+
 	color-scheme: light dark;
 }
 
@@ -65,6 +69,8 @@
 
 		--selection-text: #1e2939;
 		--selection-bg: #e5e7eb;
+
+		--heading: var(--primary-9);
 	}
 }
 
@@ -337,7 +343,7 @@ img {
 
 /* ── Prose ─────────────────────────────────────────────────
    Port of the Tailwind typography plugin's `prose` (and `prose-lg` from
-   1024px) with the site's Radix colors: headings primary-9, links and
+   1024px) with the site's Radix colors: headings var(--heading), links and
    strong primary-12. :where() keeps these at single-class specificity, so
    a component class declared later overrides them. */
 
@@ -365,7 +371,7 @@ img {
 }
 
 .prose :where(h1, h2, h3) {
-	color: rgb(var(--primary-9));
+	color: rgb(var(--heading));
 }
 
 .prose :where(h1) {
@@ -390,7 +396,7 @@ img {
 }
 
 .prose :where(h4) {
-	color: rgb(var(--primary-9));
+	color: rgb(var(--heading));
 	font-weight: 600;
 	line-height: 1.5;
 	margin: 1.5em 0 0.5em;
@@ -575,7 +581,8 @@ img {
 	flex-direction: column;
 	align-items: center;
 	padding: 12px;
-	background: rgb(var(--primary-10));
+	/* primary-11, not the old primary-10: white text needs 4.5:1. */
+	background: rgb(var(--primary-11));
 }
 
 .home-hero__text {
@@ -635,7 +642,7 @@ img {
 }
 
 .home-tool--retired {
-	color: #99a1af;
+	color: rgb(var(--slate-11));
 }
 
 .home-company {
@@ -685,19 +692,35 @@ img {
 	align-items: center;
 	border: 2px solid rgb(var(--primary-6));
 	border-radius: 4px;
-	background: rgb(var(--primary-3));
+	background: rgb(var(--primary-2));
 	transition: all 300ms;
 }
 
+/* Light: primary-11 on primary-2 (4.5:1); dark keeps the original
+   primary-9 on primary-3, which already passes. */
 .prose .blog-card__more {
-	color: rgb(var(--primary-9));
+	color: rgb(var(--primary-11));
 	text-decoration: none;
 }
 
 .prose .blog-card__more:hover {
 	border-color: rgb(var(--primary-7));
 	background: rgb(var(--primary-4));
-	color: rgb(var(--primary-10));
+	color: rgb(var(--primary-12));
+}
+
+@media (prefers-color-scheme: dark) {
+	.blog-card__more {
+		background: rgb(var(--primary-3));
+	}
+
+	.prose .blog-card__more {
+		color: rgb(var(--primary-9));
+	}
+
+	.prose .blog-card__more:hover {
+		color: rgb(var(--primary-10));
+	}
 }
 
 .blog-card__more svg {
@@ -745,10 +768,11 @@ img {
 	text-shadow: 0 1px rgb(0 0 0 / 0.3);
 }
 
+/* Lighter than atomDark's #7c7c7c, which misses 4.5:1 on #1d1f21. */
 .hljs-comment,
 .hljs-quote,
 .hljs-meta {
-	color: #7c7c7c;
+	color: #999;
 }
 
 /* Object keys, property access, `document`/`console` stay plain, as in

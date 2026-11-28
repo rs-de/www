@@ -8,7 +8,7 @@ der die Arbeit macht. Das Ergebnis der Schätzung wird einer der folgenden "nat�
 Minuten, Stunden, Tage, Wochen, Monate, Quartale, Jahre
 ```
 
-#### Bedeutung
+## Bedeutung
 
 - Minuten: 1 bis 60 Minuten
 - Stunden: 1 bis 24 Stunden
@@ -18,7 +18,7 @@ Minuten, Stunden, Tage, Wochen, Monate, Quartale, Jahre
 - Quartale: 1 bis 4 Quartale
 - Jahre: 1 bis offenes Ende
 
-#### Verwendung für _Empfänger_ (derjenige, der um einen Kostenvoranschlag bittet)
+## Verwendung für _Empfänger_ (derjenige, der um einen Kostenvoranschlag bittet)
 
 Wenn Sie z. B. die Schätzung "Tag" erhalten, wissen Sie, dass es ein bis 5 Tage sein können.
 Das war's. Fragen Sie nicht nach einer genaueren Angabe. Nehmen Sie es einfach mit.  
@@ -30,18 +30,18 @@ mindestens einmal nachzufragen, z.B. wenn etwa 50% der ursprünglich geschätzte
 vergangen. Dies ermöglicht es uns, die Erfahrung des Entwicklers zu nutzen, die in der Regel mit der Arbeit am Projekt wächst.
 Es ist gut, eine solche Überprüfung der Schätzung von Anfang an gemeinsam mit dem Entwickler zu planen.
 
-#### Verwendung für _Arbeiter_ (derjenige, der die Arbeit verrichten wird)
+## Verwendung für _Arbeiter_ (derjenige, der die Arbeit verrichten wird)
 
 1. Wenn Sie wirklich keine Ahnung haben, bitten Sie um eine kurze Zeitspanne ("Minute" oder "Stunde"), um die Arbeit durchzugehen. Es ist wichtig, dies in einem Zeitfenster zu tun.
 2. Gehen Sie die Einheiten im Kopf durch, zum Beispiel: Ist es in Minuten möglich? Nein. In Stunden? Nein.
    In Tagen? Nein. In Wochen? Vielleicht => Schätzung ist "Woche".
 
-#### Voraussetzungen
+## Voraussetzungen
 
 1. Vertrauen.
 2. Vernetzungswerkzeug zur Aufzeichnung des _Shared Understanding_. Jeder Teilnehmer hat Lese- und Schreibzugriff darauf. Die Einschätzungen müssen dort sichtbar sein.
 
-#### Motivation
+## Motivation
 
 Auch in einer agilen Entwicklung wird der Eigentümer nach Schätzungen fragen.
 Das ist etwas, das ein Entwickler akzeptieren muss. Die meisten Entwickler (oder alle!?) mögen keine
@@ -57,7 +57,7 @@ Was bedeutet es, dass eine Aufgabe einen "hohen" Aufwand darstellt? Es ist erfor
 Diese Art von Einheiten unterstützen die Kommunikation nicht, sondern erschweren sie. Andererseits,
 Wenn ich eine Aussage wie "Das wird Wochen dauern" bekomme, weiß ich, was das bedeutet. Warum nicht damit planen?
 
-###### Referenzen
+### Referenzen
 
 - Bauchgefühle; Gigerenzer; 2007
 - Intuition; [https://en.wikipedia.org/wiki/Intuition](https://en.wikipedia.org/wiki/Intuition)

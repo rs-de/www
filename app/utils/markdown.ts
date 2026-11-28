@@ -5,6 +5,9 @@ import typescript from "highlight.js/lib/languages/typescript"
 import { Marked } from "marked"
 
 import { type Lang, localePath } from "./i18n.ts"
+import { imageSize } from "./image-size.ts"
+
+const PUBLIC_DIR = new URL("../../public/", import.meta.url)
 
 // Only the languages the content uses; a fenced block naming another
 // language falls back to a plain block, like a block without a language.
@@ -24,7 +27,8 @@ const escapeHtml = (text: string) =>
  *   classes, colored in main.css);
  * - external links open in a new tab;
  * - internal `/…` links get the visitor's language prefix when `prefix` is
- *   given (see localePath).
+ *   given (see localePath);
+ * - local images (`/img/…` in public/) get their width and height.
  */
 export function renderMarkdown(
 	markdown: string,
@@ -40,6 +44,16 @@ export function renderMarkdown(
 					return `<pre class="code-highlighted"><code class="hljs language-${lang}">${value}</code></pre>\n`
 				}
 				return `<pre><code>${escapeHtml(text)}</code></pre>\n`
+			},
+			image({ href, title, text }) {
+				const size = href.startsWith("/")
+					? imageSize(new URL(href.slice(1), PUBLIC_DIR))
+					: undefined
+				const sizeAttrs = size
+					? ` width="${size.width}" height="${size.height}"`
+					: ""
+				const titleAttr = title ? ` title="${escapeHtml(title)}"` : ""
+				return `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"${titleAttr}${sizeAttrs}>`
 			},
 			link({ href, title, tokens }) {
 				const text = this.parser.parseInline(tokens)

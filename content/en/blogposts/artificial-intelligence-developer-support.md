@@ -2,15 +2,15 @@
 
 Using new technologies in side projects is a good way to learn. In this post I will document usage of [Github Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) (GCC) while implementing some feature to my site.
 
-### Context
+## Context
 
 Within my personal website are blog posts written in [markdown](https://en.wikipedia.org/wiki/Markdown) format. Since technical IT documents are heavily influenced by english language, writing said documents feels easier to do in english. But in order to improve the experience for non-native english speaking users, I decided to offer translated versions too.
 
-### The MVP (minimum viable product)
+## The MVP (minimum viable product)
 
 Some documents written in english and formatted in markdown should be automatically translated to a given set of languages.
 
-### Development concept to get the MVP
+## Development concept to get the MVP
 
 1. Lookup markdown files in given directory
 1. Lookup target languages the files should be translated to
@@ -18,15 +18,15 @@ Some documents written in english and formatted in markdown should be automatica
 1. Save the translated files to a given directory
 1. Use the translated versions in the website
 
-### Implementation with support of GCC and [DeepL api](https://www.deepl.com/pro-api)
+## Implementation with support of GCC and [DeepL api](https://www.deepl.com/pro-api)
 
 At the time of writing this post, GCC was in preview and only available for [VSCode Insiders](https://code.visualstudio.com/insiders/).
 
-#### Translation with DeepL api
+### Translation with DeepL api
 
 The heart of the MVP is the translation of the markdown files, so let's start and create a script for it:
 
-##### **translate-documents.ts**
+#### **translate-documents.ts**
 
 ```
 
@@ -137,7 +137,7 @@ Crazy, right? GCC even added an example usage of the function it created.
 The next thing to correct, was the mixture of sync and async code, since a synchronous call
 is blocking the event loop and should be avoided. So I told GCC to make the function async, and voila GCC did it.
 
-#### Does the translation function work?
+### Does the translation function work?
 
 The short answer: no. Following issues came up:
 
@@ -182,7 +182,7 @@ async function translateMarkdownDocument(
 }
 ```
 
-### Conclusion
+## Conclusion
 
 _First:_ I will continue to use GCC. It seems to save time, at least because getting
 examples and hints is embedded close to the code.  

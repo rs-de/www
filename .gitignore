@@ -5,3 +5,7 @@ tmp/
 # local secrets (DeepL key for the translation script)
 .env
 .env*.local
+
+# Playwright output
+test-results/
+playwright-report/

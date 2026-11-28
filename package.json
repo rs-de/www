@@ -6,13 +6,16 @@
 		"dev": "NODE_ENV=development node --watch --import remix/node-tsx server.ts",
 		"hmr": "NODE_ENV=development node hmr.ts",
 		"start": "NODE_ENV=production node --import remix/node-tsx server.ts",
-		"test": "NODE_ENV=test remix test",
+		"test": "pnpm test:unit && pnpm test:e2e && pnpm test:quality",
+		"test:unit": "NODE_ENV=test remix test",
+		"test:e2e": "playwright test",
+		"test:quality": "node --import remix/node-tsx scripts/lighthouse.ts",
+		"i18n:sync": "node --import remix/node-tsx scripts/i18n-sync.ts",
+		"i18n:check": "node --import remix/node-tsx scripts/i18n-sync.ts --check",
 		"typecheck": "tsc --noEmit",
 		"format": "biome format --write .",
 		"lint": "biome lint --write .",
-		"check": "biome check --write . && pnpm i18n:check",
-		"i18n:sync": "node --import remix/node-tsx scripts/i18n-sync.ts",
-		"i18n:check": "node --import remix/node-tsx scripts/i18n-sync.ts --check"
+		"check": "biome check --write . && pnpm i18n:check"
 	},
 	"engines": {
 		"node": ">=26"
@@ -27,6 +30,7 @@
 		"@biomejs/biome": "^2.6.9",
 		"@playwright/test": "1.65.1",
 		"@types/node": "^26.6.11",
+		"lighthouse": "^13.6.0",
 		"typescript": "7.0.2"
 	},
 	"pnpm": {

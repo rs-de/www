@@ -7,9 +7,9 @@ there are open source tools available to check several aspects of a web applicat
 
 Since I just build up _this_ page, I tested them and will describe the tools used and the results I got:
 
-### Google Lighthouse
+## Google Lighthouse
 
-#### Prerequisites
+### Prerequisites
 
 - Google Chrome Browser installed
 
@@ -27,9 +27,9 @@ In this context bad means: A _red_ or _orange_ number. If the tool shows a _gree
 In my case, although there was a good result, the effort to improve it further was only a matter of minutes, so I did it anyways.
 Next tool, more about security ...
 
-### OWASP ZAP
+## OWASP ZAP
 
-#### Prerequisites
+### Prerequisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed
 
@@ -71,12 +71,12 @@ Since the page is build with [Next.js](https://nextjs.org/), but not deployed vi
 Unfortunately one header couldn't be fixed (without hacks) - the first one: _Re-examine Cache-control Directives_.
 If you use frameworks, you have to accept limitations sometimes.
 
-### Conclusion
+## Conclusion
 
 - The tools are easy to use and they give you a good overview about the quality of a web application.
 - There are options to include them in a CI/CD pipeline, maybe not for every run, but for a nightly run as an example.
 
-### Beware
+## Beware
 
 Everything has its costs, It is important to discuss and review the status quo of a project with the stakeholders and define the goals step by step.
 It is not necessary to achieve 100% in all categories. It is important to know the risks and to have a plan to mitigate them.

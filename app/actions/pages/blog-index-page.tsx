@@ -40,7 +40,8 @@ export function BlogIndexPage(handle: Handle<BlogIndexPageProps>) {
 								class="blog-card__more"
 								href={routes.pages.post.href({ lang: prefix, id: post.id })}
 							>
-								{t("Read more")}{" "}
+								{t("Read more")}
+								<span class="sr-only">: {post.title}</span>{" "}
 								<svg
 									viewBox="0 0 24 24"
 									fill="none"

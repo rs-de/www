@@ -8,9 +8,9 @@ Sobald eine Webanwendung funktionsfähig und einsatzbereit ist, ist ein wichtige
 
 Da ich gerade _diese_ Seite aufbaue, habe ich sie überprüft und werde die verwendeten Tools und die Ergebnisse beschreiben, die ich erhalten habe.
 
-### Google Lighthouse
+## Google Lighthouse
 
-#### Voraussetzungen
+### Voraussetzungen
 
 - Google Chrome Browser installiert
 
@@ -28,9 +28,9 @@ Und schlecht bedeutet: _rot_ oder _orange_, wenn das Tool ein _grünes_ Ergebnis
 In meinem Fall gab es bereits ein gutes Ergebnis, und der Aufwand, es zu verbessern, war gering (Minuten), also habe ich es getan.
 Nächstes Tool, mehr über Sicherheit ...
 
-### OWASP ZAP
+## OWASP ZAP
 
-#### Voraussetzungen
+### Voraussetzungen
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installiert
 
@@ -72,12 +72,12 @@ Da die Seite mit [Next.js] (https://nextjs.org/) erstellt wird, aber nicht über
 Leider konnte ein Header nicht behoben werden (ohne Hacks) - der erste: _Re-examine Cache-control Directives_.
 Wenn man Frameworks verwendet, muss man manchmal Einschränkungen in Kauf nehmen.
 
-### Fazit
+## Fazit
 
 - Die Tools sind einfach zu bedienen und geben einen guten Überblick über die Qualität einer Webanwendung.
 - Es gibt Optionen, um sie in eine CI/CD-Pipeline einzubinden, vielleicht nicht für jeden Lauf, aber für einen nächtlichen Lauf.
 
-### Vorsicht
+## Vorsicht
 
 Es ist wichtig, den Status Quo eines Projekts mit den Stakeholdern zu besprechen und zu überprüfen und die Ziele Schritt für Schritt zu definieren.
 Es ist nicht notwendig, in allen Kategorien 100 % zu erreichen. Es ist wichtig, die Risiken zu kennen und einen Plan zu haben, um sie abzumildern.

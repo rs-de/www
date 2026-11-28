@@ -3,7 +3,7 @@
 Ich mag es sehr, wenn eine Webanwendung den Vorlieben der Benutzer folgt.
 Also lassen Sie uns die Unterstützung für helle und dunkle Themen in einer Webanwendung implementieren.
 
-### Wie funktioniert der dunkle Modus?
+## Wie funktioniert der dunkle Modus?
 
 Da das Styling einer Webanwendung mit CSS erfolgt, hier ein einfaches Beispiel:
 
@@ -33,7 +33,7 @@ Die CSS-Medienabfrage "prefers-color-scheme" wird heute von allen Browsern unter
 
 Das war's, der dunkle Modus ist fertig. (Wie üblich gibt es Sonderfälle zu beachten, z. B. Bilder mit Transparenz)
 
-### Die Implementierung eines Umschalters macht alles kompliziert
+## Die Implementierung eines Umschalters macht alles kompliziert
 
 Da wir heutzutage in vielen Webanwendungen solche Themenumschalter finden, fügen wir auch einen hinzu.
 
@@ -41,7 +41,7 @@ Es scheint einfach zu sein: In einer Single Page Application (SPA) zum Beispiel 
 Was aber, wenn der Benutzer die Seite neu lädt? Der Zustand ist weg. Ok, kein Problem ... fügen wir ein Flag zu localStorage hinzu, fertig ... oder nicht?
 Leider gibt es ein Problem, wenn der Benutzer die Seite das erste Mal lädt (oder beim Neuladen der Seite): es gibt ein kurzes "Flackern" (von weißem zu schwarzem Hintergrund). Die Seite wird mit dem Standard-Theme geladen, und nach dem Laden der Seite wird das Theme per Javascript auf der Grundlage von localStorage auf das vom Benutzer bevorzugte Theme umgestellt. Das ist kein gutes Benutzererlebnis. Aber auch wenn dieses Problem gelöst wurde, gibt es immer noch Randfälle: Wenn eine Seite serverseitig gerendert wird, weiß der Server nichts von einer Einstellung, aber wir wollen die Seite im richtigen Layout rendern, kein Problem ... wir können ein Cookie verwenden! ... hm, Gott sei Dank gibt es einige Pakete auf npm, um die Integration zu erleichtern :-). Ah, ich vergaß ... wir müssen die Cookie-Einstellungen in unseren Datenschutzrichtlinien anpassen, wir alle kennen diesen herrlichen Dialog, der uns zwingt, "Ja, die Verwendung des Cookies ist okay" zu sagen.
 
-### Warum fügen wir also eine Schaltfläche zum Umschalten hinzu?
+## Warum fügen wir also eine Schaltfläche zum Umschalten hinzu?
 
 Als ich darüber nachdachte, kamen mir zwei Gründe in den Sinn:
 
@@ -54,7 +54,7 @@ Im Fall 1) können wir die Entwicklerwerkzeuge des Browsers verwenden, um den du
 
 Im Fall 2) müssen wir nur den Fehler beheben, wie üblich.
 
-#### Aber es gibt noch etwas anderes, warum wir einen Toggle-Button für gut halten könnten
+### Aber es gibt noch etwas anderes, warum wir einen Toggle-Button für gut halten könnten
 
 Es kann fehleranfällig sein, den Darkmode zu unterstützen. Zum Beispiel müssen wir in tailwindcss einen "dark:"-Modifikator zu jeder Klasse hinzufügen, die wir überschreiben müssen, um den Darkmode zu unterstützen. Wir müssen also aufpassen, dass wir ihn nicht vergessen. Aber wir werden einen vergessen (weil wir es können). Er sieht so aus:
 
@@ -74,18 +74,18 @@ Wenn radix-ui/colors installiert ist (es gibt Tailwind-Plugins), würde das obig
 
 Nur eine Einstellung und der Darkmode wird von Haus aus unterstützt. (Mit ein wenig Aufwand zum Erlernen der 12 Farbskalen von radix-ui/colors)
 
-#### Wie sieht es mit der Downloadgröße der css-Datei(en) aus?
+### Wie sieht es mit der Downloadgröße der css-Datei(en) aus?
 
 Ich habe von einigen Beschwerden gelesen, dass es sich "falsch" anfühlt, die dunklen Einstellungen statisch zum CSS hinzuzufügen, selbst wenn es nicht nötig wäre.
 Ich denke, wir müssen damit leben und uns einfach an den Standard halten (so lange wie möglich): CSS ist statisch vordefiniert, wird einmal im Voraus geladen (und zwischengespeichert) und eine http-GET-Anfrage sollte zustandslos sein. Wenn es richtig gemacht wird, ist es wirklich nicht viel von CSS.
 
-### Was ist mit den Nutzern?
+## Was ist mit den Nutzern?
 
 Es ist sehr wahrscheinlich, dass es die meisten Benutzer nicht interessiert!
 Benutzer, die den dunklen Modus bevorzugen, werden ihn in ihrem Betriebssystem aktiviert haben, und Benutzern, die den hellen Modus bevorzugen, ist das völlig egal, weil er die Standardeinstellung ist.  
 Die beste Schaltfläche ist vielleicht die, die wir nicht brauchen.
 
-### Schlussfolgerung
+## Schlussfolgerung
 
 Aus diesen Gründen habe ich mich entschlossen, den Toggle von der Seite zu entfernen, und das war auch gut so:
 

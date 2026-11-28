@@ -39,3 +39,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 11. SEO and security: no JS in production, CSP nonce, headers, hreflang, sitemap
     `(add middleware/security.ts, csp(), actions/sitemap.ts; Document meta + path)`
+
+12. Quality gate: e2e + Lighthouse at 100; WCAG AA contrast, sequential headings
+    `(add playwright.config.ts, tests/e2e.spec.ts, scripts/lighthouse.ts; CSS, md)`

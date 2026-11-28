@@ -29,7 +29,10 @@ pnpm install        # install dependencies
 pnpm dev            # start dev server (port 44300), restarts on change
 pnpm hmr            # dev server with live server + browser updates
 pnpm start          # production server
-pnpm test           # run tests (remix test)
+pnpm test           # full gate: test:unit && test:e2e && test:quality
+pnpm test:unit      # route tests (remix test)
+pnpm test:e2e       # Playwright e2e in Chromium, own server on 44303
+pnpm test:quality   # Lighthouse on 44304/44305: perf ≥95, a11y/best practices/SEO = 100
 pnpm typecheck      # tsc --noEmit
 pnpm check          # Biome lint + format (auto-fix) + i18n check
 pnpm i18n:sync      # add new t() strings to app/i18n/de.ts, drop unused ones
@@ -106,6 +109,8 @@ Same file layout and text-keyed `t("English text")` as clockout/shopping-list2 (
 - **Security** — strict CSP via `csp()` (nonce, no `unsafe-inline`, `frame-ancestors 'none'`), skipped only under `pnpm hmr` (it would block the reload channel); `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` on every response; HSTS (2 years, `includeSubDomains; preload`, as the old site) in production only
 - **SEO** — every page passes `path` (unprefixed), `title`, `description` to `<Document>`: canonical is the explicit `/en|/de` URL, hreflang en/de plus `x-default` (the unprefixed, negotiated URL); error pages get `noindex`
 - **No extra UI deps** — no component libraries; web standards only
+- **WCAG AA contrast** — light mode uses one Radix step darker than the old site where text needs 4.5:1: headings `var(--heading)` (primary-11 light / primary-9 dark), home hero primary-11, retired tools slate-11, code comments `#999`. Lighthouse gates accessibility at 100
+- **Blog headings are sequential** — a post's first `##` is its `<h1>`; body headings continue from `##` without skipping levels
 
 ## Verifying Ported Pages
 

@@ -8,7 +8,7 @@ the work. The estimated result will belong to one of the following "natural" ran
 minutes, hours, days, weeks, months, quarters, years
 ```
 
-#### Meaning
+## Meaning
 
 - minutes: 1 to 60 minutes
 - hours: 1 to 24 hours
@@ -18,7 +18,7 @@ minutes, hours, days, weeks, months, quarters, years
 - quarters: 1 to 4 quarters
 - years: 1 to open end
 
-#### Usage for _receiver_ (the one who asks for an estimate)
+## Usage for _receiver_ (the one who asks for an estimate)
 
 For instance, if you get the estimate "day", you know it'll probably take one to 5 days untill the work is done.
 Thats it. Do not ask for more accuracy. Just accept it.  
@@ -29,18 +29,18 @@ Especially for longer ranges (starting with "week") it is important to ask
 again, at least one time e.g. after about 50% of the original estimated time has gone past. This allows us to use the developer's experience, which typically grows as we work on the project.
 It is good to plan such an estimate-refinement from the beginning on, together with the developer.
 
-#### Usage for _worker_ (the one who will do the work)
+## Usage for _worker_ (the one who will do the work)
 
 1. If you genuinely have no idea, ask for a short time box ("minute" or "hour") to do a walkthrough of the work. It is important to "time-box" this.
 2. Walk through the units in mind, for instance: Is it possible in minutes? No. In Hours? No.
    In days? No. In weeks? Maybe => estimate is "week".
 
-#### Prerequisites
+## Prerequisites
 
 1. Trust.
 2. Networking tool to record _Shared Understanding_. Every participant has read and write access to it. The estimates must be visible there.
 
-#### Motivation
+## Motivation
 
 Even in an agile development, the owner will ask for estimates.
 This is something a developer has to accept. Most developers (or all!? ) do not
@@ -56,7 +56,7 @@ What does it mean for a task to be regarded as "high"-effort? It is required to 
 These kind of units don't work in favor of effective communication, instead they complicate it reasonably often. Contrary,
 if I get a statement like "This will take weeks" I know what it means. So why not plan with it?
 
-###### References
+### References
 
 - Gut Feelings; Gigerenzer; 2007
 - Intuition; [https://en.wikipedia.org/wiki/Intuition](https://en.wikipedia.org/wiki/Intuition)
