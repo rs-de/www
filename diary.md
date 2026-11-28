@@ -45,3 +45,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 13. Deploy: pinned Dockerfile, Fly health check, CI gate before deploy on main
     `(add Dockerfile, .dockerignore, .github/workflows/ci.yml; fly.toml; caching)`
+
+14. Go live: remix3 fast-forwarded into main, CI gate passed, deployed to Fly
+    `git switch main && git merge --ff-only remix3 && git push origin main (by user)`

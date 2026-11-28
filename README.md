@@ -1,6 +1,6 @@
 # www — rushsoft.de
 
-Homepage of Jochen Probst (https://www.rushsoft.de), built with Remix 3. Being rebuilt from Next.js on the `remix3` branch — see `CLAUDE.md` (layout, conventions, decisions) and `diary.md` (build history). The last Next.js version is archived under the git tag `nextjs-final`.
+Homepage of Jochen Probst (https://www.rushsoft.de), built with Remix 3. Rebuilt from Next.js in November 2026 — see `CLAUDE.md` (layout, conventions, decisions) and `diary.md` (build history). The last Next.js version is archived under the git tag `nextjs-final`.
 
 ## Commands
 

@@ -13,7 +13,7 @@ Commit messages follow Conventional Commits (see the `conventional-commits` skil
 
 ## Rebuild Status
 
-The site is being rebuilt from Next.js to Remix 3 on the `remix3` branch. `main` still holds and deploys the Next.js site — read its source with `git show main:<path>` (e.g. `git show main:src/pages/index.tsx`). The live site `https://www.rushsoft.de` is the visual reference until cutover. Agreed scope: 1:1 port first, keep the existing URLs (`/`, `/de`, `/en/blog/<id>`, `/de/projects`, `/imprint`, …), content refresh afterwards.
+The Next.js → Remix 3 rebuild is complete and live since 2026-11-28 (diary.md entries 1–14). It was a 1:1 port keeping the existing URLs (`/`, `/de`, `/en/blog/<id>`, `/de/projects`, `/imprint`, …); the content refresh comes next. The last Next.js version is the tag `nextjs-final` — read its source with `git show nextjs-final:<path>` (e.g. `git show nextjs-final:src/pages/index.tsx`).
 
 Collected for the content refresh (deliberately unchanged in the port):
 
@@ -118,6 +118,6 @@ Same file layout and text-keyed `t("English text")` as clockout/shopping-list2 (
 - **WCAG AA contrast** — light mode uses one Radix step darker than the old site where text needs 4.5:1: headings `var(--heading)` (primary-11 light / primary-9 dark), home hero primary-11, retired tools slate-11, code comments `#999`. Lighthouse gates accessibility at 100
 - **Blog headings are sequential** — a post's first `##` is its `<h1>`; body headings continue from `##` without skipping levels
 
-## Verifying Ported Pages
+## Verifying Visual Changes
 
-Compare computed styles (not just class names or screenshots) against the live site with Playwright (`@playwright/test` is a devDependency) after each port step — run the comparison script from the project root so the package resolves.
+Compare computed styles (not just class names or screenshots) with Playwright (`@playwright/test` is a devDependency), e.g. local against https://www.rushsoft.de before deploying a style change — run the script from the project root so the package resolves.
