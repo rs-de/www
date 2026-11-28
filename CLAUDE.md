@@ -100,6 +100,13 @@ Same file layout and text-keyed `t("English text")` as clockout/shopping-list2 (
 - no visible language switch — users don't switch languages
 - page routes spell the optional segment into each pattern: `/(:lang)` for home, `/(:lang/)<path>` below it (a shared `route("(/:lang)", …)` prefix breaks matching)
 
+## Deployment
+
+- Fly.io app `rs-de-www` (region `cdg`, one machine always ready), image from the `Dockerfile` (two stages, Node pinned exactly, no package managers in the runtime image; `.dockerignore` keeps `.env`, tests and git data out)
+- `.github/workflows/ci.yml`: every push/PR runs typecheck, Biome, i18n check and `pnpm test` (unit, e2e, Lighthouse); only a push to `main` that passes deploys (`flyctl deploy --remote-only`, secret `FLY_API_TOKEN`). Tag pushes run nothing. Unlike the sibling apps (deploy on `v*` tags), content changes go live on merge to `main`
+- Fly health check: `GET /en`
+- Caching: fingerprinted `/assets/*` immutable (asset server), `public/` files one week then ETag revalidation, HTML `private, no-cache` (per-request CSP nonce)
+
 ## Design Decisions
 
 - **CSS** — plain `app/assets/main.css`, served by the asset server (minified, prefixed for the browser `target` in `assets.ts` — write unprefixed properties only); Radix UI blue (`--primary-N`) / slate (`--slate-N`) colors as `R G B` custom properties, values taken from the live Next.js site; dark mode follows the OS, deliberately no toggle; no Tailwind, no CSS-in-JS

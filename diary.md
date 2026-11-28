@@ -42,3 +42,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 12. Quality gate: e2e + Lighthouse at 100; WCAG AA contrast, sequential headings
     `(add playwright.config.ts, tests/e2e.spec.ts, scripts/lighthouse.ts; CSS, md)`
+
+13. Deploy: pinned Dockerfile, Fly health check, CI gate before deploy on main
+    `(add Dockerfile, .dockerignore, .github/workflows/ci.yml; fly.toml; caching)`

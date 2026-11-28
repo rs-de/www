@@ -19,6 +19,13 @@ export function securityHeaders(): Middleware {
 			"Permissions-Policy",
 			"camera=(), microphone=(), geolocation=()",
 		)
+		// HTML carries a per-request CSP nonce: browsers may keep it but must
+		// revalidate, and shared caches must never serve one visitor's page
+		// (and nonce) to another.
+		const isHtml = (headers.get("Content-Type") ?? "").startsWith("text/html")
+		if (isHtml && !headers.has("Cache-Control")) {
+			headers.set("Cache-Control", "private, no-cache")
+		}
 		// Production only: the domain is HTTPS-only (and possibly on the
 		// browsers' HSTS preload list, as the old site requested `preload`).
 		if (IS_PRODUCTION) {

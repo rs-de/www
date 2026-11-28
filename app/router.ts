@@ -31,7 +31,12 @@ export const router = createRouter({
 						}),
 					}),
 				]),
-		staticFiles("./public", { index: false }),
+		// public/ files aren't fingerprinted: cache a week, then revalidate by
+		// ETag. Fingerprinted /assets/* are immutable (asset server).
+		staticFiles("./public", {
+			index: false,
+			cacheControl: "public, max-age=604800",
+		}),
 		// errorPage() must wrap render(): only middleware outside it sees
 		// render failures.
 		errorPage(),

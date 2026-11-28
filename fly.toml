@@ -1,7 +1,6 @@
-# fly.toml app configuration file generated for rs-de-www on 2023-07-04T14:57:56+02:00
-#
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
-#
+# Fly.io app for www.rushsoft.de. Deployed by CI (.github/workflows/ci.yml)
+# after the full test gate passes on main; the image is built from the
+# Dockerfile. See https://fly.io/docs/reference/configuration/
 
 app = "rs-de-www"
 primary_region = "cdg"
@@ -9,7 +8,17 @@ primary_region = "cdg"
 [http_service]
   internal_port = 8080
   force_https = true
+  # One machine stays ready (suspended when idle) so the homepage never
+  # waits for a cold start.
   auto_stop_machines = 'suspend'
   auto_start_machines = true
   min_machines_running = 1
   processes = ["app"]
+
+  # A release that doesn't serve the English home page never gets traffic.
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/en"
+    timeout = "5s"

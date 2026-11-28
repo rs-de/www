@@ -428,3 +428,26 @@ describe("seo", () => {
 		)
 	})
 })
+
+describe("caching", () => {
+	it("keeps nonce-bearing HTML out of shared caches", async () => {
+		assert.equal(
+			(await get("/en")).headers.get("Cache-Control"),
+			"private, no-cache",
+		)
+		assert.equal(
+			(await get("/no/such/page")).headers.get("Cache-Control"),
+			"private, no-cache",
+		)
+	})
+
+	// Fingerprinted /assets/* get "immutable" from the asset server, but
+	// only in production (tests run unfingerprinted), so that part is
+	// covered by the production checks, not here.
+	it("caches public files for a week", async () => {
+		assert.equal(
+			(await get("/img/projects/padlock.png")).headers.get("Cache-Control"),
+			"public, max-age=604800",
+		)
+	})
+})
