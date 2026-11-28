@@ -17,3 +17,5 @@ Ich definierte folgende technischen Anforderungen:
 - Sehr gute Seiten Qualität nach lighthouse, siehe [blog](/blog/web-app-quality-assurance)
 
 Das Project is öffentlich auf github (siehe Link, oben rechts in der Navi)
+
+Der Next.js-Quellcode dieser Version ist archiviert: [auf GitHub ansehen](https://github.com/rs-de/www/tree/nextjs-final) · [als ZIP herunterladen](https://github.com/rs-de/www/archive/refs/tags/nextjs-final.zip)

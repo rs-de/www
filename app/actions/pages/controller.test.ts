@@ -205,6 +205,18 @@ describe("projects", () => {
 		)
 	})
 
+	it("links the archived Next.js source of the old site", async () => {
+		const html = await (await get("/de/projects")).text()
+		assert.match(
+			html,
+			/<a href="https:\/\/github\.com\/rs-de\/www\/tree\/nextjs-final" target="_blank" rel="noopener noreferrer">auf GitHub ansehen<\/a>/,
+		)
+		assert.match(
+			html,
+			/href="https:\/\/github\.com\/rs-de\/www\/archive\/refs\/tags\/nextjs-final\.zip"/,
+		)
+	})
+
 	it("marks the projects menu entry as the current page", async () => {
 		const html = await (await get("/projects")).text()
 		assert.match(html, /href="\/projects" aria-current="page"/)

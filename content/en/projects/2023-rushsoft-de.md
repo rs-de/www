@@ -18,3 +18,5 @@ I defined this requirements:
 - Nice lighthouse results, see [blog](/blog/web-app-quality-assurance)
 
 This project is public on github (link above in navbar)
+
+The Next.js source of this version is archived: [browse on GitHub](https://github.com/rs-de/www/tree/nextjs-final) · [download as zip](https://github.com/rs-de/www/archive/refs/tags/nextjs-final.zip)
