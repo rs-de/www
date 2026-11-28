@@ -559,6 +559,22 @@ img {
 	}
 }
 
+/* Phones: smaller headings only — body text stays 16px. Margins are in em
+   and scale along. */
+@media (max-width: 639px) {
+	.prose :where(h1) {
+		font-size: 1.875em;
+	}
+
+	.prose :where(h2) {
+		font-size: 1.3125em;
+	}
+
+	.prose :where(h3) {
+		font-size: 1.125em;
+	}
+}
+
 /* Margin resets come after every size variant: at equal specificity a
    later prose-lg `p` margin would otherwise bring the margins back. */
 .prose :where(h2 + *, h3 + *, h4 + *) {
@@ -732,6 +748,32 @@ img {
 	padding-inline: 8px;
 	font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 	text-align: left;
+}
+
+/* The post title is the page's h1 but keeps the h2 size it had on the old
+   site (under a generic "Blogpost" h1): titles are long sentences. */
+.prose.blog-post > h1 {
+	font-size: 1.5em;
+	font-weight: 700;
+	line-height: 1.3333333;
+	margin: 0 0 1em;
+}
+
+@media (min-width: 1024px) {
+	.prose.blog-post > h1 {
+		font-size: 1.6666667em;
+		margin-bottom: 1.0666667em;
+	}
+}
+
+@media (max-width: 639px) {
+	.prose.blog-post > h1 {
+		font-size: 1.3125em;
+	}
+
+	.blog-card__title {
+		font-size: 1.125em;
+	}
 }
 
 .blog-post__body > :last-child {
