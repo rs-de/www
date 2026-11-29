@@ -1,6 +1,6 @@
 ### Static Site Generation (SSG) mit Next.js 13 und neuem "app-router"?
 
-Da ich die letzten Jahre Single Page Applications (SPA) entwickelt habe, war ich daran interessiert eine statische Webseite (SEO-freundlich) - eben diese hier - mit [Next.js](https://nextjs.org/) zu erstellen.
+Da ich die letzten Jahre Single Page Applications (SPA) entwickelt habe, war ich daran interessiert eine statische Webseite (SEO-freundlich) - wie die erste Version dieser Seite - mit [Next.js](https://nextjs.org/) zu erstellen.
 Ich definierte folgende technischen Anforderungen:
 
 - Statische Seitengenerierung (SSG)
@@ -11,11 +11,13 @@ Ich definierte folgende technischen Anforderungen:
 
 #### Ergebnis
 
-- Da die Unterstützung des App-Routers von next-intl (i18n Modul für next.js) noch in der Beta Version ist, empfehle ich für die Lokalisierung von Projekten im SSG modus noch den "pages-router" zu verwendet (bzw. zu prüfen ob SSG mittlerweile unterstützt wird)
+- Da die Unterstützung des App-Routers von next-intl (i18n Modul für next.js) noch in der Beta Version ist, empfehle ich für die Lokalisierung von Projekten im SSG Modus noch den "pages-router" zu verwenden (bzw. zu prüfen ob SSG mittlerweile unterstützt wird)
 - Das Styling mit radix-ui/colors funktioniert gut: Keine extra "dark:" vorangestellten Regeln nötig (Spezialfälle ausgenommen)
-- Hosting auf fly.io toll, keine Probleme, sehr gute Dokumentation, einfach zu bedienen, keine Kosten für kleine Projekte (Juli 2023)
+- Hosting auf fly.io ist toll: keine Probleme, sehr gute Dokumentation, einfach zu bedienen, keine Kosten für kleine Projekte (Juli 2023)
 - Sehr gute Seiten Qualität nach lighthouse, siehe [blog](/blog/web-app-quality-assurance)
 
-Das Project is öffentlich auf github (siehe Link, oben rechts in der Navi)
+Das Projekt ist öffentlich auf github (siehe Link, oben rechts in der Navi).
+
+Dies beschreibt die erste Version dieser Seite. Sie wurde inzwischen durch einen Neubau von Next.js auf Remix 3 (2026) ersetzt.
 
 Der Next.js-Quellcode dieser Version ist archiviert: [auf GitHub ansehen](https://github.com/rs-de/www/tree/nextjs-final) · [als ZIP herunterladen](https://github.com/rs-de/www/archive/refs/tags/nextjs-final.zip)

@@ -915,6 +915,61 @@ img {
 	margin-top: 0;
 }
 
+/* 2026 apps: image on top on phones, text flowing right of it above. */
+.project--clockout,
+.project--shopping-list-2026 {
+	background-size: contain;
+}
+
+.project--clockout {
+	background-image: url("/img/projects/clockout.webp");
+}
+
+.project--shopping-list-2026 {
+	background-image: url("/img/projects/shopping-list-2026.webp");
+}
+
+/* The apps have a dark mode too: show them in the visitor's. */
+@media (prefers-color-scheme: dark) {
+	.project--clockout {
+		background-image: url("/img/projects/clockout-dark.webp");
+	}
+
+	.project--shopping-list-2026 {
+		background-image: url("/img/projects/shopping-list-2026-dark.webp");
+	}
+}
+
+.project--clockout .project__overlay,
+.project--shopping-list-2026 .project__overlay {
+	background-image: linear-gradient(transparent 0%, rgb(var(--primary-2)) 25%);
+}
+
+.project--clockout .project__image-space,
+.project--shopping-list-2026 .project__image-space {
+	height: 320px;
+}
+
+/* Pointless on the phone it should open on: desktop widths only. */
+.prose .project__qr {
+	display: none;
+	width: 128px;
+	margin: 0 0 16px 24px;
+	text-align: center;
+}
+
+.prose .project__qr img {
+	margin: 0;
+	border-radius: 8px;
+}
+
+.prose .project__qr figcaption {
+	margin-top: 4px;
+	font-size: 12px;
+	color: rgb(var(--slate-11));
+	white-space: nowrap;
+}
+
 /* Shopping list: image on top on phones, text flowing right of it above. */
 .project--shopping-list {
 	background-image: url("/img/projects/shopping-list-visual.webp");
@@ -979,6 +1034,26 @@ img {
 		padding: 16px;
 	}
 
+	.project--clockout,
+	.project--shopping-list-2026 {
+		background-size: 250px auto;
+	}
+
+	.project--clockout .project__overlay,
+	.project--shopping-list-2026 .project__overlay {
+		background-image: linear-gradient(
+			to right bottom,
+			transparent 0%,
+			rgb(var(--primary-2)) 35%
+		);
+	}
+
+	.project--clockout .project__image-space,
+	.project--shopping-list-2026 .project__image-space {
+		float: left;
+		width: 255px;
+	}
+
 	.project--shopping-list {
 		background-size: auto;
 	}
@@ -1012,5 +1087,12 @@ img {
 		float: right;
 		width: 290px;
 		height: 340px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.prose .project__qr {
+		display: block;
+		float: right;
 	}
 }

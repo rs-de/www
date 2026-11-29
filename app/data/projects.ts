@@ -5,12 +5,18 @@ import { renderMarkdown } from "../utils/markdown.ts"
 
 /** Project descriptions in content/<lang>/projects/<name>.md. */
 export type ProjectName =
+	| "2026-rushsoft-de"
+	| "2026-clockout"
+	| "2026-shopping-list"
 	| "2023-shopping-list-pwa"
 	| "2023-rushsoft-de"
 	| "2022-shop-relaunch"
 	| "2021-containerize-and-update"
 
 const NAMES: ProjectName[] = [
+	"2026-rushsoft-de",
+	"2026-clockout",
+	"2026-shopping-list",
 	"2023-shopping-list-pwa",
 	"2023-rushsoft-de",
 	"2022-shop-relaunch",

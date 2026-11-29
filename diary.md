@@ -48,3 +48,6 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 14. Go live: remix3 fast-forwarded into main, CI gate passed, deployed to Fly
     `git switch main && git merge --ff-only remix3 && git push origin main (by user)`
+
+15. Refresh projects page: three 2026 entries, live links, desktop-only QR codes
+    `(add content/*/projects/2026-*.md, app screenshots, QR SVGs; fix 2023 texts)`

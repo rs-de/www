@@ -13,12 +13,11 @@ Commit messages follow Conventional Commits (see the `conventional-commits` skil
 
 ## Rebuild Status
 
-The Next.js → Remix 3 rebuild is complete and live since 2026-11-28 (diary.md entries 1–14). It was a 1:1 port keeping the existing URLs (`/`, `/de`, `/en/blog/<id>`, `/de/projects`, `/imprint`, …); the content refresh comes next. The last Next.js version is the tag `nextjs-final` — read its source with `git show nextjs-final:<path>` (e.g. `git show nextjs-final:src/pages/index.tsx`).
+The Next.js → Remix 3 rebuild is complete and live since 2026-11-28 (diary.md entries 1–14; projects page refreshed in entry 15). It was a 1:1 port keeping the existing URLs (`/`, `/de`, `/en/blog/<id>`, `/de/projects`, `/imprint`, …); the content refresh comes next. The last Next.js version is the tag `nextjs-final` — read its source with `git show nextjs-final:<path>` (e.g. `git show nextjs-final:src/pages/index.tsx`).
 
 Collected for the content refresh (deliberately unchanged in the port):
 
 - Home: "Github Copilot X" (renamed), Atom link (atom.io is gone), "Theses" → "Thesis", tools/frameworks list predates 2024, no AI tooling
-- Projects: newest is 2023; shopping-list2 and clockout are missing; the shopping-list text still says "built with Next.js" (it ended on Remix 1)
 - Blog: DeepL titles like "Bauchgefühl schätzt"; German notice box was meant to be yellow (its Tailwind classes never existed, so it is grey)
 - Privacy: generic boilerplate — covers donations and a contact form that don't exist, doesn't mention hosting on Fly.io (IP addresses/server logs); needs a legal update
 

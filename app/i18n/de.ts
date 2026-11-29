@@ -8,9 +8,10 @@ export const de: Record<string, string> = {
 	"Blog posts by Jochen Probst about web development, quality and working with AI.":
 		"Blogbeiträge von Jochen Probst über Webentwicklung, Qualität und die Arbeit mit KI.",
 	"Blogposts - Jochen Probst": "Blogposts - Jochen Probst",
+	"ClockOut time tracker (2026)": "Zeiterfassung ClockOut (2026)",
 	"Companies I worked for": "Für diese Firmen habe ich gearbeitet",
 	Contact: "Kontakt",
-	"Creation of this site (2023)": "Entwicklung dieser Seite (2023)",
+	"First version of this site (2023)": "Erste Version dieser Seite (2023)",
 	Footer: "Fußzeile",
 	"Frontend frameworks": "Frontend frameworks",
 	"How this website processes personal data":
@@ -28,17 +29,23 @@ export const de: Record<string, string> = {
 		"Rechtliche Informationen zu dieser Website",
 	Menu: "Menü",
 	"My experience in numbers": "Meine Erfahrung in Zahlen",
+	"Open on your phone": "Auf dem Handy öffnen",
 	Privacy: "Datenschutz",
 	"Privacy policy - Jochen Probst": "Datenschutzerklärung - Jochen Probst",
 	"Programming languages": "Programmiersprachen",
 	Projects: "Projekte",
 	"Projects - Jochen Probst": "Projekte - Jochen Probst",
+	"QR code linking to ClockOut": "QR-Code mit Link zu ClockOut",
+	"QR code linking to the shopping-list app":
+		"QR-Code mit Link zur Einkaufslisten-App",
 	"Read more": "Weiterlesen",
+	"Rebuild of this site (2026)": "Neubau dieser Seite (2026)",
 	"Security driven System update (2021)":
 		"Sicherheitsgetriebenes System-Update (2021)",
 	"Selected projects by Jochen Probst: progressive web apps, B2B shops and system updates.":
 		"Ausgewählte Projekte von Jochen Probst: Progressive Web Apps, B2B-Shops und System-Updates.",
 	"Shopping-list App (2023)": "Einkaufslisten-App (2023)",
+	"Shopping-list App (2026)": "Einkaufslisten-App (2026)",
 	"Since this year": "Seit diesem Jahr",
 	"The text on this page was translated automatically by DeepL. The result is unchanged for documentation purposes. Here is the link to the original (I find it easier to write IT blogs in English): <a>English version</a>. Amazing: comments in code blocks were translated too, (mostly) without changing the code.":
 		"Der Text auf dieser Seite wurde automatisch von DeepL übersetzt. Das Ergebnis ist zum Zweck der Dokumentation unverändert. Hier der Link zum Original (Ich finde es einfacher IT blogs auf englisch zu schreiben): <a>englische Version</a>. Erstaunlich: Kommentare in Codeblöcken wurden auch übersetzt, ohne den Code zu verändern (weitestgehend).",

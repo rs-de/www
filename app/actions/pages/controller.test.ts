@@ -172,18 +172,25 @@ describe("blog", () => {
 })
 
 describe("projects", () => {
-	it("renders the four projects", async () => {
+	it("renders all projects", async () => {
 		const html = await (await get("/projects")).text()
 		assert.match(html, /<h1>Projects<\/h1>/)
-		for (const anchor of ["2023-3", "2023-2", "2023-1", "2021"]) {
+		for (const anchor of [
+			"2026-3",
+			"2026-2",
+			"2026-1",
+			"2023-3",
+			"2023-2",
+			"2023-1",
+			"2021",
+		]) {
 			assert.match(
 				html,
 				new RegExp(`<a href="#${anchor}" id="${anchor}">#</a>`),
 			)
 		}
 		assert.match(html, /<h2>Shopping-list App \(2023\)<\/h2>/)
-		// The QR code pointed to the legacy app, which is archived.
-		assert.doesNotMatch(html, /shopping-list-qr|QR[ -]?[Cc]ode/)
+		// The legacy app is archived: nothing may link to it.
 		assert.doesNotMatch(html, /shopping-list-eta\.vercel\.app/)
 		assert.match(
 			html,
@@ -195,13 +202,26 @@ describe("projects", () => {
 	it("keeps the language prefix on internal links and translates headings", async () => {
 		const html = await (await get("/de/projects")).text()
 		assert.match(html, /<h1>Projekte<\/h1>/)
-		assert.match(html, /<h2>Entwicklung dieser Seite \(2023\)<\/h2>/)
+		assert.match(html, /<h2>Erste Version dieser Seite \(2023\)<\/h2>/)
 		assert.match(html, /<h2>B2B-Plattform 2022\/23 \(nicht öffentlich\)<\/h2>/)
 		assert.match(html, /href="\/de\/blog\/web-app-quality-assurance"/)
 		assert.match(
 			await (await get("/en/projects")).text(),
 			/href="\/en\/blog\/web-app-quality-assurance"/,
 		)
+	})
+
+	it("links the live apps and shows lazy QR codes for them", async () => {
+		const html = await (await get("/en/projects")).text()
+		for (const app of ["shopping-list", "clockout"]) {
+			assert.match(html, new RegExp(`href="https://rs-de-${app}\\.fly\\.dev"`))
+			assert.match(
+				html,
+				new RegExp(
+					`<img src="/img/projects/${app}-qr\\.svg"[^>]*loading="lazy"`,
+				),
+			)
+		}
 	})
 
 	it("links the archived source of the old shopping-list app", async () => {

@@ -1,4 +1,4 @@
-import { type Handle, unsafeHTML } from "remix/component"
+import { type Handle, type RemixNode, unsafeHTML } from "remix/component"
 
 import { type ProjectName, projectDescription } from "../../data/projects.ts"
 import { createTranslator, type Lang } from "../../utils/i18n.ts"
@@ -20,6 +20,7 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 			variant: string,
 			title: string,
 			name: ProjectName,
+			extra?: RemixNode,
 		) => (
 			<>
 				<a href={`#${anchor}`} id={anchor}>
@@ -29,6 +30,7 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 					<div class="project__overlay">
 						<div class="project__content">
 							<div class="project__image-space" />
+							{extra}
 							<h2>{title}</h2>
 							<div
 								class="project__description"
@@ -40,10 +42,48 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 			</>
 		)
 
+		// On desktops, a QR code to open an app on a phone. Loads lazily, so
+		// the hidden code is never requested.
+		const qrCode = (file: string, alt: string) => (
+			<figure class="project__qr">
+				<img
+					src={`/img/projects/${file}`}
+					alt={alt}
+					width={128}
+					height={128}
+					loading="lazy"
+				/>
+				<figcaption>{t("Open on your phone")}</figcaption>
+			</figure>
+		)
+
 		return (
 			<div class="prose projects">
 				<h1>{t("Projects")}</h1>
 				<div class="projects__list">
+					{project(
+						"2026-3",
+						"plain",
+						t("Rebuild of this site (2026)"),
+						"2026-rushsoft-de",
+					)}
+					{project(
+						"2026-2",
+						"clockout",
+						t("ClockOut time tracker (2026)"),
+						"2026-clockout",
+						qrCode("clockout-qr.svg", t("QR code linking to ClockOut")),
+					)}
+					{project(
+						"2026-1",
+						"shopping-list-2026",
+						t("Shopping-list App (2026)"),
+						"2026-shopping-list",
+						qrCode(
+							"shopping-list-qr.svg",
+							t("QR code linking to the shopping-list app"),
+						),
+					)}
 					{project(
 						"2023-3",
 						"shopping-list",
@@ -53,7 +93,7 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 					{project(
 						"2023-2",
 						"this-site",
-						t("Creation of this site (2023)"),
+						t("First version of this site (2023)"),
 						"2023-rushsoft-de",
 					)}
 					{project(
