@@ -22,7 +22,7 @@ export const I18nKey = createContextKey<I18n>()
 
 /**
  * Resolves the page language once per request and exposes it as
- * `context.i18n`. For routes under the `(/:lang)` prefix:
+ * `context.i18n`. For routes with the optional language segment:
  * - `/en/…`, `/de/…` are served as addressed (an explicit choice);
  * - unprefixed URLs follow the browser: non-English preferences are
  *   redirected (307) to the prefixed URL, everyone else gets English;

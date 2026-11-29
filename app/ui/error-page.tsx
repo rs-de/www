@@ -25,9 +25,10 @@ function ErrorPage(handle: Handle<{ lang: Lang; status: ErrorStatus }>) {
 /**
  * The error page for a request as a complete response, in the request's
  * language (URL prefix, else browser language). Rendered with
- * renderToString rather than context.render: it must also work where the
- * render middleware isn't available (in front of it for 500s, and in
- * controller middleware).
+ * renderToString rather than context.render: a 500 can come from before the
+ * render middleware or from rendering itself. (Controller middleware does
+ * have context.render at runtime, but Middleware's type hides it:
+ * https://github.com/remix-run/remix/issues/12389.)
  */
 export async function errorResponse(
 	request: Request,
