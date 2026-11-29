@@ -8,7 +8,6 @@ Ein kleiner Zeiterfasser: einstempeln, ausstempeln und sehen, wann Feierabend is
 - **Verschlüsselte Synchronisation:** Der Browser schickt außerdem eine Kopie an den Server, verschlüsselt mit einem aus dem Passwort abgeleiteten Schlüssel (PBKDF2, AES-GCM, Web Crypto). Der Server bekommt weder das Passwort noch den Schlüssel und kann die Daten deshalb nicht lesen. Wird der Speicher des Browsers gelöscht, lässt sich der zuletzt synchronisierte Stand mit Link und Passwort wiederherstellen.
 - **Buchungsliste:** Jeder Tagesabschluss fügt eine Buchung mit dem neuen Stand des Depots hinzu. Der aktuelle Stand ist immer der aus der letzten Buchung.
 - **Installierbare PWA:** Einmal geöffnet, funktioniert sie auch offline.
-- **Sprachen:** Englisch und Deutsch, gewählt anhand der Browsersprache.
 - **Stack:** Remix 3, TypeScript, Node, gehostet auf Fly.io
 
 #### Links

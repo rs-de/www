@@ -8,7 +8,6 @@ A small time tracker: clock in, clock out, and see when you are done for the day
 - **Encrypted sync:** The browser also sends a copy to the server, encrypted with a key derived from your password (PBKDF2, AES-GCM, Web Crypto). The server never gets the password or the key, so it cannot read the data. If the browser's storage is cleared, the link and the password bring back the last synced state.
 - **Booking ledger:** Closing a day appends a booking that records the new depot. The current depot is always the one in the latest booking.
 - **Installable PWA:** Once opened, it also works offline.
-- **Languages:** English and German, chosen from the browser's language.
 - **Stack:** Remix 3, TypeScript, Node, hosted on Fly.io
 
 #### Links
