@@ -2,7 +2,7 @@
 
 A small time tracker: clock in, clock out, and see when you are done for the day. Time you worked but did not book goes into a depot, which you can draw on when you leave early.
 
-**Motivation:** I am a big fan of web standards. This app started with a beta of Remix 3. When the stable version was released in October 2026, I asked my AI agents to update the app to it.
+**Motivation:** I am a big fan of web standards. This app started with a beta of [Remix 3](https://remix.run). When the stable version was released in October 2026, I asked my AI agents to update the app to it.
 
 - **No account:** A document is identified by a random id in the URL.
 - **Storage:** The data is one record in the browser (IndexedDB) and one JSON file with the ciphertext on the server. No database server.

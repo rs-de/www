@@ -1,6 +1,6 @@
 ### Shopping list, rebuilt offline-first
 
-A rebuild of the 2023 shopping list as an offline-first PWA, this time with Remix 3. It is meant to work in a shop with a weak connection.
+A rebuild of the 2023 shopping list as an offline-first PWA, this time with [Remix 3](https://remix.run). It is meant to work in a shop with a weak connection.
 
 **Motivation:** Remix 3 builds on web standards, and I am a big fan of them. The rebuild started with a beta of Remix 3. After the stable version came out in October 2026, I asked my AI agents to update this app as well.
 

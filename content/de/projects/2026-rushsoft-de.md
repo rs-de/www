@@ -1,6 +1,6 @@
 ### Diese Website, neu gebaut von Next.js auf Remix 3
 
-**Motivation:** Als großer Fan von Webstandards wollte ich auch diese Seite auf Remix 3 haben, nachdem im Oktober 2026 die stabile Version erschienen war. Mit dem Neubau habe ich meine KI-Agenten beauftragt.
+**Motivation:** Als großer Fan von Webstandards wollte ich auch diese Seite auf [Remix 3](https://remix.run) haben, nachdem im Oktober 2026 die stabile Version erschienen war. Mit dem Neubau habe ich meine KI-Agenten beauftragt.
 
 - **Serverseitig gerendert, ohne JavaScript:** Die Seite liefert kein JavaScript an den Browser. Das mobile Menü ist ein natives Popover.
 - **Klein:** Die Startseite braucht weniger als 4 KB HTML und etwa 5 KB CSS (Brotli, ohne Bilder). Drei Laufzeit-Abhängigkeiten: `remix`, `marked` und `highlight.js`.

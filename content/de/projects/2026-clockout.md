@@ -2,7 +2,7 @@
 
 Ein kleiner Zeiterfasser: einstempeln, ausstempeln und sehen, wann Feierabend ist. Gearbeitete, aber nicht gebuchte Zeit kommt in ein Depot, aus dem man schöpfen kann, wenn man früher geht.
 
-**Motivation:** Ich bin ein großer Fan von Webstandards. Diese App begann mit einer Beta von Remix 3. Als im Oktober 2026 die stabile Version erschien, habe ich meine KI-Agenten beauftragt, die App darauf zu aktualisieren.
+**Motivation:** Ich bin ein großer Fan von Webstandards. Diese App begann mit einer Beta von [Remix 3](https://remix.run). Als im Oktober 2026 die stabile Version erschien, habe ich meine KI-Agenten beauftragt, die App darauf zu aktualisieren.
 
 - **Kein Konto:** Ein Dokument wird über eine zufällige ID in der URL identifiziert.
 - **Speicherung:** Die Daten sind ein Datensatz im Browser (IndexedDB) und eine JSON-Datei mit dem Chiffretext auf dem Server. Kein Datenbankserver.

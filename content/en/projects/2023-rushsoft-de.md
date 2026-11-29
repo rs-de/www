@@ -19,6 +19,6 @@ I defined these requirements:
 
 This project is public on github (link above in navbar).
 
-This describes the first version of this site. It has since been replaced by a rebuild from Next.js to Remix 3 (2026).
+This describes the first version of this site. It has since been replaced by a rebuild from Next.js to [Remix 3](https://remix.run) (2026).
 
 The Next.js source of this version is archived: [browse on GitHub](https://github.com/rs-de/www/tree/nextjs-final) · [download as zip](https://github.com/rs-de/www/archive/refs/tags/nextjs-final.zip)

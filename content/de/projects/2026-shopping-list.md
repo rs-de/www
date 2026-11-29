@@ -1,6 +1,6 @@
 ### Einkaufsliste, neu gebaut als Offline-first-App
 
-Ein Neubau der Einkaufsliste von 2023 als Offline-first-PWA, diesmal mit Remix 3. Sie soll auch in einem Geschäft mit schwacher Verbindung funktionieren.
+Ein Neubau der Einkaufsliste von 2023 als Offline-first-PWA, diesmal mit [Remix 3](https://remix.run). Sie soll auch in einem Geschäft mit schwacher Verbindung funktionieren.
 
 **Motivation:** Remix 3 baut auf Webstandards auf, und davon bin ich ein großer Fan. Der Neubau begann mit einer Beta von Remix 3. Nachdem im Oktober 2026 die stabile Version erschienen war, habe ich meine KI-Agenten beauftragt, auch diese App zu aktualisieren.
 

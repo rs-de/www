@@ -1,6 +1,6 @@
 ### This website, rebuilt from Next.js to Remix 3
 
-**Motivation:** As a big fan of web standards, I wanted this site on Remix 3 too, once the stable version had been released in October 2026. I asked my AI agents to do the rebuild.
+**Motivation:** As a big fan of web standards, I wanted this site on [Remix 3](https://remix.run) too, once the stable version had been released in October 2026. I asked my AI agents to do the rebuild.
 
 - **Server-rendered, no JavaScript:** The site ships no JavaScript to the browser. The mobile menu is a native popover.
 - **Small:** The home page needs less than 4 KB of HTML and about 5 KB of CSS (Brotli, without images). Three runtime dependencies: `remix`, `marked` and `highlight.js`.

@@ -18,6 +18,6 @@ Ich definierte folgende technischen Anforderungen:
 
 Das Projekt ist öffentlich auf github (siehe Link, oben rechts in der Navi).
 
-Dies beschreibt die erste Version dieser Seite. Sie wurde inzwischen durch einen Neubau von Next.js auf Remix 3 (2026) ersetzt.
+Dies beschreibt die erste Version dieser Seite. Sie wurde inzwischen durch einen Neubau von Next.js auf [Remix 3](https://remix.run) (2026) ersetzt.
 
 Der Next.js-Quellcode dieser Version ist archiviert: [auf GitHub ansehen](https://github.com/rs-de/www/tree/nextjs-final) · [als ZIP herunterladen](https://github.com/rs-de/www/archive/refs/tags/nextjs-final.zip)
