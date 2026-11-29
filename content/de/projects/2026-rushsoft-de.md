@@ -1,6 +1,8 @@
 ### Diese Website, neu gebaut von Next.js auf Remix 3
 
-Ich habe diese Seite von Next.js auf Remix 3 neu gebaut und damit die Next.js-Version ersetzt.
+Diese Seite wurde mit Remix 3 neu gebaut und ersetzt die Next.js-Version.
+
+**Motivation:** Als großer Fan von Webstandards wollte ich auch diese Seite auf Remix 3 haben, nachdem im Oktober 2026 die stabile Version erschienen war. Mit dem Neubau habe ich meine KI-Agenten beauftragt.
 
 - **Serverseitig gerendert, ohne JavaScript:** Die Seite liefert kein JavaScript an den Browser. Das mobile Menü ist ein natives Popover.
 - **Strikte Content Security Policy**

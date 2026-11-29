@@ -1,6 +1,8 @@
 ### This website, rebuilt from Next.js to Remix 3
 
-I rebuilt this site from Next.js to Remix 3, replacing the Next.js version.
+This site was rebuilt with Remix 3 and replaces the Next.js version.
+
+**Motivation:** As a big fan of web standards, I wanted this site on Remix 3 too, once the stable version had been released in October 2026. I asked my AI agents to do the rebuild.
 
 - **Server-rendered, no JavaScript:** The site ships no JavaScript to the browser. The mobile menu is a native popover.
 - **Strict Content Security Policy**
