@@ -136,6 +136,37 @@ test.describe("mobile menu", () => {
 	})
 })
 
+test.describe("project links", () => {
+	for (const [device, width, linkVisible] of [
+		["phone", 390, false],
+		["desktop", 1280, true],
+	] as const) {
+		test.describe(device, () => {
+			test.use({ viewport: { width, height: 800 } })
+
+			test("jump to the box, below the navbar", async ({ page }) => {
+				await page.goto("/en/projects")
+				const ids = await page
+					.locator(".project")
+					.evaluateAll((boxes) => boxes.map((box) => box.id))
+				expect(ids.length).toBeGreaterThan(0)
+
+				for (const id of ids) {
+					await page.goto("/en")
+					await page.goto(`/en/projects#${id}`)
+					const link = page.locator(`a[href="#${id}"]`)
+					await expect(link).toBeVisible({ visible: linkVisible })
+					const title = page.locator(`[id="${id}"] h2`)
+					await expect(title).toBeInViewport({ ratio: 1 })
+					const nav = await page.locator(".app-nav").boundingBox()
+					const box = await page.locator(`[id="${id}"]`).boundingBox()
+					expect(box?.y).toBeGreaterThanOrEqual(nav?.height ?? 0)
+				}
+			})
+		})
+	}
+})
+
 test.describe("dark mode", () => {
 	test.use({ colorScheme: "dark" })
 

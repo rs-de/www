@@ -186,7 +186,9 @@ describe("projects", () => {
 		]) {
 			assert.match(
 				html,
-				new RegExp(`<a href="#${anchor}" id="${anchor}">#</a>`),
+				new RegExp(
+					`<a href="#${anchor}" class="project-anchor">#</a><section id="${anchor}"`,
+				),
 			)
 		}
 		assert.match(html, /<h2>Shopping-list App \(2023\)<\/h2>/)

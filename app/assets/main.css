@@ -892,6 +892,8 @@ img {
 	border-radius: 16px;
 	background-repeat: no-repeat;
 	filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.12));
+	/* Jumping to a box stops below the sticky navbar. */
+	scroll-margin-top: 88px;
 }
 
 .project__overlay {
@@ -903,7 +905,7 @@ img {
 	float: left;
 	width: 100%;
 	height: 100%;
-	padding: 8px;
+	padding: 16px;
 	text-align: left;
 }
 
@@ -915,39 +917,35 @@ img {
 	margin-top: 0;
 }
 
-/* 2026 apps: image on top on phones, text flowing right of it above. */
-.project--clockout,
-.project--shopping-list-2026 {
-	background-size: contain;
-}
-
 .project--clockout {
-	background-image: url("/img/projects/clockout.webp");
+	--project-image: url("/img/projects/clockout.webp");
 }
 
 .project--shopping-list-2026 {
-	background-image: url("/img/projects/shopping-list-2026-11.webp");
+	--project-image: url("/img/projects/shopping-list-2026-11.webp");
 }
 
-/* The apps have a dark mode too: show them in the visitor's. */
+.project--shopping-list {
+	--project-image: url("/img/projects/shopping-list-visual.webp");
+}
+
+.project--this-site {
+	--project-image: url("/img/projects/rushsoft-de-visual.png");
+}
+
+.project--b2b {
+	--project-image: url("/img/projects/padlock.png");
+}
+
+/* The 2026 apps have a dark mode too: show them in the visitor's. */
 @media (prefers-color-scheme: dark) {
 	.project--clockout {
-		background-image: url("/img/projects/clockout-dark.webp");
+		--project-image: url("/img/projects/clockout-dark.webp");
 	}
 
 	.project--shopping-list-2026 {
-		background-image: url("/img/projects/shopping-list-2026-11-dark.webp");
+		--project-image: url("/img/projects/shopping-list-2026-11-dark.webp");
 	}
-}
-
-.project--clockout .project__overlay,
-.project--shopping-list-2026 .project__overlay {
-	background-image: linear-gradient(transparent 0%, rgb(var(--primary-2)) 25%);
-}
-
-.project--clockout .project__image-space,
-.project--shopping-list-2026 .project__image-space {
-	height: 320px;
 }
 
 /* Pointless on the phone it should open on: desktop widths only. */
@@ -970,68 +968,65 @@ img {
 	white-space: nowrap;
 }
 
-/* Shopping list: image on top on phones, text flowing right of it above. */
-.project--shopping-list {
-	background-image: url("/img/projects/shopping-list-visual.webp");
-	background-size: contain;
-}
+/* Phones: title and image side by side, the image filling the top right
+   corner; boxes without an image have an empty second column. */
+@media (max-width: 639px) {
+	.project-anchor {
+		display: none;
+	}
 
-.project--shopping-list .project__overlay {
-	background-image: linear-gradient(transparent 0%, rgb(var(--primary-2)) 25%);
-}
+	.project {
+		background-color: rgb(var(--primary-2));
+	}
 
-.project--shopping-list .project__image-space {
-	height: 320px;
-}
+	.project__content {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
 
-.prose .project--shopping-list .project__content h2 {
-	margin-top: 0;
-}
+	.prose .project__content h2 {
+		grid-area: 1 / 1;
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
 
-/* This site: screenshot top right, text flowing left of it. */
-.project--this-site {
-	background-image: url("/img/projects/rushsoft-de-visual.png");
-	background-size: contain;
-	background-position: top right;
-}
+	.project__image-space {
+		grid-area: 1 / 2;
+	}
 
-.project--this-site .project__overlay {
-	background-image: linear-gradient(
-		rgb(var(--primary-2) / 0.6) 0%,
-		rgb(var(--primary-2)) 20%
-	);
-}
+	.project__description {
+		grid-column: 1 / -1;
+		min-width: 0;
+		margin-top: 14px;
+	}
 
-.project--this-site .project__content {
-	float: right;
-}
+	.project--clockout .project__image-space,
+	.project--shopping-list-2026 .project__image-space,
+	.project--shopping-list .project__image-space,
+	.project--this-site .project__image-space,
+	.project--b2b .project__image-space {
+		width: 112px;
+		height: 140px;
+		margin: -16px -16px 0 16px;
+		border: solid rgb(var(--primary-6));
+		border-width: 0 0 1px 1px;
+		border-bottom-left-radius: 16px;
+		background: var(--project-image) top / cover no-repeat;
+	}
 
-.project--this-site .project__image-space {
-	height: 50px;
-}
+	.project--this-site .project__image-space {
+		background-position: top left;
+	}
 
-/* B2B platform: padlock top left at every size. */
-.project--b2b {
-	background-image: url("/img/projects/padlock.png");
-}
-
-.project--b2b .project__overlay {
-	background-image: linear-gradient(
-		to right bottom,
-		transparent 0%,
-		rgb(var(--primary-2)) 40%
-	);
-}
-
-.project--b2b .project__image-space {
-	float: left;
-	width: 175px;
-	height: 230px;
+	.project--b2b .project__image-space {
+		background-position: 50% 40%;
+	}
 }
 
 @media (min-width: 640px) {
-	.project__content {
-		padding: 16px;
+	.project {
+		background-image: var(--project-image, none);
 	}
 
 	.project--clockout,
@@ -1039,40 +1034,19 @@ img {
 		background-size: 250px auto;
 	}
 
+	/* Screenshot of this site top right, text flowing left of it. */
+	.project--this-site {
+		background-position: top right;
+	}
+
 	.project--clockout .project__overlay,
-	.project--shopping-list-2026 .project__overlay {
-		background-image: linear-gradient(
-			to right bottom,
-			transparent 0%,
-			rgb(var(--primary-2)) 35%
-		);
-	}
-
-	.project--clockout .project__image-space,
-	.project--shopping-list-2026 .project__image-space {
-		float: left;
-		width: 255px;
-	}
-
-	.project--shopping-list {
-		background-size: auto;
-	}
-
+	.project--shopping-list-2026 .project__overlay,
 	.project--shopping-list .project__overlay {
 		background-image: linear-gradient(
 			to right bottom,
 			transparent 0%,
 			rgb(var(--primary-2)) 35%
 		);
-	}
-
-	.project--shopping-list .project__image-space {
-		float: left;
-		width: 255px;
-	}
-
-	.project--this-site {
-		background-size: auto;
 	}
 
 	.project--this-site .project__overlay {
@@ -1083,10 +1057,40 @@ img {
 		);
 	}
 
+	.project--b2b .project__overlay {
+		background-image: linear-gradient(
+			to right bottom,
+			transparent 0%,
+			rgb(var(--primary-2)) 40%
+		);
+	}
+
+	.project--clockout .project__image-space,
+	.project--shopping-list-2026 .project__image-space,
+	.project--shopping-list .project__image-space {
+		float: left;
+		width: 255px;
+		height: 320px;
+	}
+
+	.project--this-site .project__content {
+		float: right;
+	}
+
 	.project--this-site .project__image-space {
 		float: right;
 		width: 290px;
 		height: 340px;
+	}
+
+	.project--b2b .project__image-space {
+		float: left;
+		width: 175px;
+		height: 230px;
+	}
+
+	.prose .project--shopping-list .project__content h2 {
+		margin-top: 0;
 	}
 }
 

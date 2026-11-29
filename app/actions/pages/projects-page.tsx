@@ -13,8 +13,11 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 		const { lang, prefix } = handle.props
 		const t = createTranslator(lang)
 
-		// Each box: an anchor, a background image the text flows around (via
-		// a floated spacer of the image's size) and a gradient over it.
+		// Each box: a link to itself and an image. On phones the image fills
+		// the corner next to the title; above, it is the box's background, the
+		// text flows around it (via a floated spacer of the image's size) and
+		// a gradient covers it. The id is on the box, not on the link, which
+		// phones hide: a hidden element is no jump target.
 		const project = (
 			anchor: string,
 			variant: string,
@@ -23,10 +26,10 @@ export function ProjectsPage(handle: Handle<ProjectsPageProps>) {
 			extra?: RemixNode,
 		) => (
 			<>
-				<a href={`#${anchor}`} id={anchor}>
+				<a class="project-anchor" href={`#${anchor}`}>
 					#
 				</a>
-				<section class={`project project--${variant}`}>
+				<section id={anchor} class={`project project--${variant}`}>
 					<div class="project__overlay">
 						<div class="project__content">
 							<div class="project__image-space" />
