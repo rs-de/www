@@ -926,7 +926,7 @@ img {
 }
 
 .project--shopping-list-2026 {
-	background-image: url("/img/projects/shopping-list-2026.webp");
+	background-image: url("/img/projects/shopping-list-2026-11.webp");
 }
 
 /* The apps have a dark mode too: show them in the visitor's. */
@@ -936,7 +936,7 @@ img {
 	}
 
 	.project--shopping-list-2026 {
-		background-image: url("/img/projects/shopping-list-2026-dark.webp");
+		background-image: url("/img/projects/shopping-list-2026-11-dark.webp");
 	}
 }
 
