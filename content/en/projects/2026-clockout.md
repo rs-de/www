@@ -9,7 +9,7 @@ A small time tracker: clock in, clock out, and see when you are done for the day
 - **Encrypted sync:** The browser sends a copy to the server, encrypted with a key derived from your password (AES-GCM, Web Crypto). The key is derived with 250,000 rounds of PBKDF2 and kept in the browser as a non-extractable key, so you are not asked for the password every time. The server never gets the password or the key, so it cannot read the data. If the browser's storage is cleared, the link and the password bring back the last synced state.
 - **Booking ledger:** Closing a day appends a booking that records the new depot. The current depot is always the one in the latest booking.
 - **Installable PWA:** Once opened, it also works offline.
-- **Built with AI agents:** Steps are proposed, discussed and only then committed. The [diary](https://github.com/rs-de/clockout/blob/main/diary.md) lists the main ones.
+- **Built with AI agents:** Steps are proposed, discussed and only then committed. A [diary](https://github.com/rs-de/clockout/blob/main/diary.md) lists the main ones up to November 2026.
 - **Stack:** Remix 3, TypeScript, Node, hosted on Fly.io
 
 #### Links

@@ -9,7 +9,7 @@ Ein kleiner Zeiterfasser: einstempeln, ausstempeln und sehen, wann Feierabend is
 - **Verschlüsselte Synchronisation:** Der Browser schickt eine Kopie an den Server, verschlüsselt mit einem aus dem Passwort abgeleiteten Schlüssel (AES-GCM, Web Crypto). Der Schlüssel wird mit 250.000 PBKDF2-Runden abgeleitet und bleibt als nicht exportierbarer Schlüssel im Browser, damit man das Passwort nicht jedes Mal eingeben muss. Der Server bekommt weder das Passwort noch den Schlüssel und kann die Daten deshalb nicht lesen. Wird der Speicher des Browsers gelöscht, lässt sich der zuletzt synchronisierte Stand mit Link und Passwort wiederherstellen.
 - **Buchungsliste:** Jeder Tagesabschluss fügt eine Buchung mit dem neuen Stand des Depots hinzu. Der aktuelle Stand ist immer der aus der letzten Buchung.
 - **Installierbare PWA:** Einmal geöffnet, funktioniert sie auch offline.
-- **Mit KI-Agenten gebaut:** Schritte werden vorgeschlagen, besprochen und erst dann committet. Die wichtigsten stehen im [Diary](https://github.com/rs-de/clockout/blob/main/diary.md).
+- **Mit KI-Agenten gebaut:** Schritte werden vorgeschlagen, besprochen und erst dann committet. Die wichtigsten bis November 2026 stehen im [Diary](https://github.com/rs-de/clockout/blob/main/diary.md).
 - **Stack:** Remix 3, TypeScript, Node, gehostet auf Fly.io
 
 #### Links

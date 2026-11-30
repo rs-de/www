@@ -7,7 +7,7 @@
 - **Kein Build-Schritt:** Node führt das TypeScript über den Loader von Remix aus, auch in Produktion.
 - **Inhalte:** Blog-Markdown und Code-Hervorhebung werden einmal beim Start auf dem Server gerendert.
 - **Qualität:** Lighthouse 100 in allen vier Kategorien auf den vier getesteten Seiten. Die CI prüft die Werte vor jedem Deploy gegen Mindestwerte.
-- **Mit KI-Agenten gebaut:** Schritte werden vorgeschlagen, besprochen und erst dann committet. Die wichtigsten stehen im [Diary](https://github.com/rs-de/www/blob/main/diary.md).
+- **Mit KI-Agenten gebaut:** Schritte werden vorgeschlagen, besprochen und erst dann committet. Die wichtigsten bis November 2026 stehen im [Diary](https://github.com/rs-de/www/blob/main/diary.md).
 - **Stack:** Remix 3, TypeScript, Node, Docker auf Fly.io
 
 #### Links
