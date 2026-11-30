@@ -79,14 +79,20 @@ export function HomePage(handle: Handle<HomePageProps>) {
 							<>
 								<span>
 									<span>{mainUseCase}</span>:&nbsp;
-									<a
-										href={href}
-										target="_blank"
-										rel="noopener noreferrer"
-										class={stillInUse ? undefined : "home-tool--retired"}
-									>
-										<b>{name}</b>
-									</a>
+									{href ? (
+										<a
+											href={href}
+											target="_blank"
+											rel="noopener noreferrer"
+											class={stillInUse ? undefined : "home-tool--retired"}
+										>
+											<b>{name}</b>
+										</a>
+									) : (
+										<b class={stillInUse ? undefined : "home-tool--retired"}>
+											{name}
+										</b>
+									)}
 								</span>
 								<br />
 							</>
@@ -112,7 +118,7 @@ export function HomePage(handle: Handle<HomePageProps>) {
 							</a>
 							<br />
 							<span>
-								{role === "thesis" ? t("Theses") : role}&nbsp;(
+								{role === "thesis" ? t("Thesis") : role}&nbsp;(
 								{duration(months)})
 							</span>
 						</div>
@@ -337,8 +343,8 @@ const tools = (t: Translator) => [
 		stillInUse: false,
 	},
 	{
+		// Discontinued: no site left to link to.
 		name: "Atom",
-		href: "https://atom.io/",
 		mainUseCase: "IDE",
 		stillInUse: false,
 	},

@@ -66,7 +66,7 @@ export const de: Record<string, string> = {
 	"Since this year": "Seit diesem Jahr",
 	"The text on this page was translated automatically by DeepL. The result is unchanged for documentation purposes. Here is the link to the original (I find it easier to write IT blogs in English): <a>English version</a>. Amazing: comments in code blocks were translated too, (mostly) without changing the code.":
 		"Der Text auf dieser Seite wurde automatisch von DeepL übersetzt. Das Ergebnis ist zum Zweck der Dokumentation unverändert. Hier der Link zum Original (Ich finde es einfacher IT blogs auf englisch zu schreiben): <a>englische Version</a>. Erstaunlich: Kommentare in Codeblöcken wurden auch übersetzt, ohne den Code zu verändern (weitestgehend).",
-	Theses: "Diplomarbeit",
+	Thesis: "Diplomarbeit",
 	"Tools and libraries": "Tools und Bibliotheken",
 	"Version control": "Versionsverwaltung",
 	"View on GitHub": "Quelltext auf GitHub anschauen",

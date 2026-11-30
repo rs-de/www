@@ -589,6 +589,19 @@ img {
 	margin-bottom: 0;
 }
 
+/* ── Legal pages ───────────────────────────────────────── */
+
+.legal {
+	padding: 16px;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+/* "Datenschutzerklärung" is wider than a 320px screen. */
+.legal h1 {
+	hyphens: auto;
+}
+
 /* ── Home page ─────────────────────────────────────────── */
 
 .home-hero {

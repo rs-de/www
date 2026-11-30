@@ -81,7 +81,7 @@ describe("home page", () => {
 		assert.match(html, new RegExp(`${yearsOfJavaScript}\\+ years`))
 		assert.match(html, /19 years/)
 		assert.match(html, /1 year\)/)
-		assert.match(html, /Theses&nbsp;\(6 months\)|Theses \(6 months\)/)
+		assert.match(html, /Thesis(&nbsp;|\s)\(6 months\)/)
 		assert.match(
 			html,
 			/href="https:\/\/en\.wikipedia\.org\/wiki\/Mercedes-Benz_Group"/,
