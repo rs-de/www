@@ -48,227 +48,249 @@ export function PrivacyPage(handle: Handle<LegalPageProps>) {
 		>
 			<h1>Datenschutzerklärung</h1>
 
-			<h2>1) Einleitung und Kontaktdaten des Verantwortlichen</h2>
+			<h2>1) Verantwortlicher und Geltungsbereich</h2>
 
 			<p>
-				<b>1.1</b>&nbsp;Wir freuen uns, dass Sie unsere Website besuchen und
-				bedanken uns für Ihr Interesse. Im Folgenden informieren wir Sie über
-				den Umgang mit Ihren personenbezogenen Daten bei der Nutzung unserer
-				Website. Personenbezogene Daten sind hierbei alle Daten, mit denen Sie
-				persönlich identifiziert werden können.
+				<b>1.1</b>&nbsp;Verantwortlicher für die Datenverarbeitung im Sinne der
+				Datenschutz-Grundverordnung (DSGVO) ist Jochen Probst, Rushsoft,
+				Hölderlinstr. 38, 72108 Ergenzingen, Deutschland, Tel.: +49 151
+				20783455, E-Mail: contact@rushsoft.de.
 			</p>
 
 			<p>
-				<b>1.2</b>&nbsp;Verantwortlicher für die Datenverarbeitung auf dieser
-				Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist Jochen
-				Probst, Rushsoft, Hölderlinstr. 38, 72108 Ergenzingen, Deutschland,
-				Tel.: +49 151 20783455, E-Mail: contact@rushsoft.de. Der für die
-				Verarbeitung von personenbezogenen Daten Verantwortliche ist diejenige
-				natürliche oder juristische Person, die allein oder gemeinsam mit
-				anderen über die Zwecke und Mittel der Verarbeitung von
-				personenbezogenen Daten entscheidet.
-			</p>
-
-			<h2>2) Datenerfassung beim Besuch unserer Website</h2>
-
-			<p>
-				<b>2.1</b>&nbsp;Bei der bloß informatorischen Nutzung unserer Website,
-				also wenn Sie sich nicht registrieren oder uns anderweitig Informationen
-				übermitteln, erheben wir nur solche Daten, die Ihr Browser an den
-				Seitenserver übermittelt (sog. „Server-Logfiles“). Wenn Sie unsere
-				Website aufrufen, erheben wir die folgenden Daten, die für uns technisch
-				erforderlich sind, um Ihnen die Website anzuzeigen:
-			</p>
-
-			<ul>
-				<li>Unsere besuchte Website</li>
-				<li>Datum und Uhrzeit zum Zeitpunkt des Zugriffes</li>
-				<li>Menge der gesendeten Daten in Byte</li>
-				<li>Quelle/Verweis, von welchem Sie auf die Seite gelangten</li>
-				<li>Verwendeter Browser</li>
-				<li>Verwendetes Betriebssystem</li>
-				<li>Verwendete IP-Adresse (ggf.: in anonymisierter Form)</li>
-			</ul>
-
-			<p>
-				Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO auf Basis
-				unseres berechtigten Interesses an der Verbesserung der Stabilität und
-				Funktionalität unserer Website. Eine Weitergabe oder anderweitige
-				Verwendung der Daten findet nicht statt. Wir behalten uns allerdings
-				vor, die Server-Logfiles nachträglich zu überprüfen, sollten konkrete
-				Anhaltspunkte auf eine rechtswidrige Nutzung hinweisen.
+				<b>1.2</b>&nbsp;Diese Erklärung gilt für die Website www.rushsoft.de und
+				für die Web-Apps „ClockOut“ (rs-de-clockout.fly.dev) und „Einkaufsliste“
+				(rs-de-shopping-list.fly.dev). Personenbezogene Daten sind alle Daten,
+				mit denen Sie persönlich identifiziert werden können.
 			</p>
 
 			<p>
-				<b>2.2</b>&nbsp;Diese Website nutzt aus Sicherheitsgründen und zum
-				Schutz der Übertragung personenbezogener Daten und anderer vertraulicher
-				Inhalte (z.B. Bestellungen oder Anfragen an den Verantwortlichen) eine
-				SSL-bzw. TLS-Verschlüsselung. Sie können eine verschlüsselte Verbindung
-				an der Zeichenfolge „https://“ und dem Schloss-Symbol in Ihrer
-				Browserzeile erkennen.
+				<b>1.3</b>&nbsp;Website und Apps verwenden keine Cookies, keine Analyse-
+				oder Werbedienste und binden keine Inhalte von Drittanbietern ein. Es
+				gibt keine Benutzerkonten.
 			</p>
 
-			<h2>3) Kontaktaufnahme</h2>
+			<h2>2) Aufruf der Website und der Apps (Hosting)</h2>
 
 			<p>
-				Im Rahmen der Kontaktaufnahme mit uns (z.B. per Kontaktformular oder
-				E-Mail) werden personenbezogene Daten erhoben. Welche Daten im Falle der
-				Nutzung eines Kontaktformulars erhoben werden, ist aus dem jeweiligen
-				Kontaktformular ersichtlich. Diese Daten werden ausschließlich zum Zweck
-				der Beantwortung Ihres Anliegens bzw. für die Kontaktaufnahme und die
-				damit verbundene technische Administration gespeichert und verwendet.
+				<b>2.1</b>&nbsp;Website und Apps werden auf Servern der Fly.io, Inc.,
+				2261 Market Street #4990, San Francisco, CA 94114, USA betrieben. Die
+				Server, auf denen die Anwendungen laufen, stehen in Paris (Website) und
+				Frankfurt am Main (Apps). Ihr Aufruf kann zunächst einen anderen, Ihnen
+				näheren Standort von Fly.io erreichen und wird von dort weitergeleitet.
 			</p>
 
 			<p>
-				Rechtsgrundlage für die Verarbeitung dieser Daten ist unser berechtigtes
-				Interesse an der Beantwortung Ihres Anliegens gemäß Art. 6 Abs. 1 lit. f
-				DSGVO. Zielt Ihre Kontaktierung auf den Abschluss eines Vertrages ab, so
-				ist zusätzliche Rechtsgrundlage für die Verarbeitung Art. 6 Abs. 1 lit.
-				b DSGVO. Ihre Daten werden nach abschließender Bearbeitung Ihrer Anfrage
-				gelöscht. Dies ist der Fall, wenn sich aus den Umständen entnehmen
-				lässt, dass der betroffene Sachverhalt abschließend geklärt ist und
-				sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
-			</p>
-
-			<h2>4) Datenverarbeitung zur Abwicklung von Spenden</h2>
-
-			<p>
-				Für die Abwicklung von Spenden, die Sie uns ggf. zukommen lassen,
-				verarbeiten wir in der Regel folgende personenbezogene Daten: Vor- und
-				Zuname, Adresse, E-Mail-Adresse.
+				<b>2.2</b>&nbsp;Beim Aufruf übermittelt Ihr Browser technisch notwendige
+				Daten: IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, Browser
+				und Betriebssystem, bevorzugte Sprache sowie gegebenenfalls die Seite,
+				von der Sie kommen. Ohne diese Daten kann die Seite nicht ausgeliefert
+				werden. Die bevorzugte Sprache wird verwendet, um die Seite auf Deutsch
+				oder Englisch anzuzeigen.
 			</p>
 
 			<p>
-				Ihre Daten werden zusammen mit den Angaben zu Spendenhöhe,
-				Spendenrhythmus und Spendenzweck von uns gespeichert und zehn Jahre
-				aufbewahrt.
+				<b>2.3</b>&nbsp;Unsere Anwendungen führen keine Zugriffsprotokolle. Nur
+				bei technischen Fehlern wird eine Fehlermeldung protokolliert, bei der
+				Website zusammen mit der aufgerufenen Adresse. Ausgaben unserer
+				Anwendungen hält Fly.io nach eigenen Angaben 7 Tage durchsuchbar vor.
+				Fly.io kann beim Betrieb darüber hinaus Verbindungsdaten verarbeiten;
+				Einzelheiten stehen in der Datenschutzerklärung von Fly.io (siehe 2.6).
 			</p>
 
 			<p>
-				Je nach ausgewählter Zahlungsweise werden die oben genannten Daten auch
-				an den von Ihnen für die Spende ausgewählten Zahlungsdienstleister
-				weitergeleitet und dort ausschließlich und nur soweit erforderlich zur
-				Abwicklung Ihrer Spende verarbeitet.
+				<b>2.4</b>&nbsp;Die Verbindung zwischen Ihrem Browser und Fly.io ist mit
+				TLS verschlüsselt. Fly.io beendet diese Verschlüsselung auf seinen
+				Servern und leitet die Anfrage über sein internes, verschlüsseltes Netz
+				an die Anwendung weiter. Fly.io kann die übertragenen Inhalte daher
+				technisch verarbeiten.
 			</p>
 
 			<p>
-				Die oben genannten Verarbeitungen erfolgen auf Grundlage von Art. 6 Abs.
-				1 lit. b DSGVO und dienen ausschließlich dazu, Ihre Spendenzahlung
-				ordnungsgemäß durchzuführen und buchhalterisch zu erfassen. Die
-				Speicherung über einen Zeitraum von 10 Jahren hinweg fußt auf Art. 6
-				Abs. 1 lit. c DSGVO in Verbindung mit § 147 AO, nach welchem wir einer
-				entsprechenden Aufbewahrungspflicht über den Geschäftsvorgang
-				unterliegen.
-			</p>
-
-			<h2>5) Rechte des Betroffenen</h2>
-
-			<p>
-				<b>5.1</b>&nbsp;Das geltende Datenschutzrecht gewährt Ihnen gegenüber
-				dem Verantwortlichen hinsichtlich der Verarbeitung Ihrer
-				personenbezogenen Daten die nachstehenden Betroffenenrechte (Auskunfts-
-				und Interventionsrechte), wobei für die jeweiligen
-				Ausübungsvoraussetzungen auf die angeführte Rechtsgrundlage verwiesen
-				wird:
-			</p>
-
-			<ul>
-				<li>Auskunftsrecht gemäß Art. 15 DSGVO;</li>
-				<li>Recht auf Berichtigung gemäß Art. 16 DSGVO;</li>
-				<li>Recht auf Löschung gemäß Art. 17 DSGVO;</li>
-				<li>Recht auf Einschränkung der Verarbeitung gemäß Art. 18 DSGVO;</li>
-				<li>Recht auf Unterrichtung gemäß Art. 19 DSGVO;</li>
-				<li>Recht auf Datenübertragbarkeit gemäß Art. 20 DSGVO;</li>
-				<li>
-					Recht auf Widerruf erteilter Einwilligungen gemäß Art. 7 Abs. 3 DSGVO;
-				</li>
-				<li>Recht auf Beschwerde gemäß Art. 77 DSGVO.</li>
-			</ul>
-
-			<p>
-				<b>5.2</b>&nbsp;WIDERSPRUCHSRECHT
+				<b>2.5</b>&nbsp;Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser
+				berechtigtes Interesse ist der sichere und zuverlässige Betrieb der
+				Website und der Apps.
 			</p>
 
 			<p>
-				WENN WIR IM RAHMEN EINER INTERESSENABWÄGUNG IHRE PERSONENBEZOGENEN DATEN
-				AUFGRUND UNSERES ÜBERWIEGENDEN BERECHTIGTEN INTERESSES VERARBEITEN,
-				HABEN SIE DAS JEDERZEITIGE RECHT, AUS GRÜNDEN, DIE SICH AUS IHRER
-				BESONDEREN SITUATION ERGEBEN, GEGEN DIESE VERARBEITUNG WIDERSPRUCH MIT
-				WIRKUNG FÜR DIE ZUKUNFT EINZULEGEN.
+				<b>2.6</b>&nbsp;Fly.io verarbeitet die Daten in unserem Auftrag (Art. 28
+				DSGVO). Dabei kann eine Übermittlung in die USA stattfinden. Fly.io ist
+				nach dem EU-U.S. Data Privacy Framework zertifiziert (
+				<a
+					href="https://www.dataprivacyframework.gov/list"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					https://www.dataprivacyframework.gov/list
+				</a>
+				); Grundlage der Übermittlung ist der zugehörige
+				Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Zusätzlich
+				sind mit Fly.io die Standardvertragsklauseln der EU-Kommission
+				vereinbart (Art. 46 Abs. 2 lit. c DSGVO). Informationen:{" "}
+				<a
+					href="https://fly.io/legal/privacy-policy/"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					https://fly.io/legal/privacy-policy/
+				</a>
+				, Unterauftragnehmer:{" "}
+				<a
+					href="https://fly.io/legal/sub-processors/"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					https://fly.io/legal/sub-processors/
+				</a>
+				.
+			</p>
+
+			<h2>3) App „ClockOut“</h2>
+
+			<p>
+				<b>3.1</b>&nbsp;Ihre Arbeitszeiten, Buchungen und Einstellungen werden
+				in Ihrem Browser gespeichert (IndexedDB). Damit Sie sie auf einem
+				anderen Gerät oder nach dem Löschen des Browserspeichers
+				wiederherstellen können, wird zusätzlich eine verschlüsselte Kopie auf
+				dem Server gespeichert.
 			</p>
 
 			<p>
-				MACHEN SIE VON IHREM WIDERSPRUCHSRECHT GEBRAUCH, BEENDEN WIR DIE
-				VERARBEITUNG DER BETROFFENEN DATEN. EINE WEITERVERARBEITUNG BLEIBT ABER
-				VORBEHALTEN, WENN WIR ZWINGENDE SCHUTZWÜRDIGE GRÜNDE FÜR DIE
-				VERARBEITUNG NACHWEISEN KÖNNEN, DIE IHRE INTERESSEN, GRUNDRECHTE UND
-				GRUNDFREIHEITEN ÜBERWIEGEN, ODER WENN DIE VERARBEITUNG DER
-				GELTENDMACHUNG, AUSÜBUNG ODER VERTEIDIGUNG VON RECHTSANSPRÜCHEN DIENT.
+				<b>3.2</b>&nbsp;Die Verschlüsselung findet in Ihrem Browser statt, mit
+				einem aus Ihrem Passwort abgeleiteten Schlüssel. Passwort und Schlüssel
+				werden nicht an den Server übertragen. Auf dem Server liegen eine
+				zufällige Kennung, die verschlüsselten Daten und die zum Entschlüsseln
+				nötigen technischen Werte (Salt und Initialisierungsvektor) sowie der
+				Zeitpunkt der letzten Nutzung.
 			</p>
 
 			<p>
-				WERDEN IHRE PERSONENBEZOGENEN DATEN VON UNS VERARBEITET, UM
-				DIREKTWERBUNG ZU BETREIBEN, HABEN SIE DAS RECHT, JEDERZEIT WIDERSPRUCH
-				GEGEN DIE VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM
-				ZWECKE DERARTIGER WERBUNG EINZULEGEN. SIE KÖNNEN DEN WIDERSPRUCH WIE
-				OBEN BESCHRIEBEN AUSÜBEN.
+				<b>3.3</b>&nbsp;Die Kopie auf dem Server wird gelöscht, wenn sie 12
+				Monate lang weder gespeichert noch entsperrt wurde. Die Löschung erfolgt
+				beim nächsten Aufräumlauf. Automatische Sicherungen des Servers bei
+				Fly.io, die täglich entstehen, können gelöschte Daten noch bis zu 5 Tage
+				enthalten. Die Daten in Ihrem Browser bleiben, bis Sie sie dort löschen.
 			</p>
 
 			<p>
-				MACHEN SIE VON IHREM WIDERSPRUCHSRECHT GEBRAUCH, BEENDEN WIR DIE
-				VERARBEITUNG DER BETROFFENEN DATEN ZU DIREKTWERBEZWECKEN.
+				<b>3.4</b>&nbsp;Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser
+				berechtigtes Interesse ist, Ihnen die von Ihnen genutzten Funktionen
+				bereitzustellen und Daten nicht länger als nötig vorzuhalten.
 			</p>
 
-			<h2>6) Dauer der Speicherung personenbezogener Daten</h2>
+			<h2>4) App „Einkaufsliste“</h2>
 
 			<p>
-				Die Dauer der Speicherung von personenbezogenen Daten bemisst sich
-				anhand der jeweiligen Rechtsgrundlage, am Verarbeitungszweck und –
-				sofern einschlägig – zusätzlich anhand der jeweiligen gesetzlichen
-				Aufbewahrungsfrist (z.B. handels- und steuerrechtliche
-				Aufbewahrungsfristen).
-			</p>
-
-			<p>
-				Bei der Verarbeitung von personenbezogenen Daten auf Grundlage einer
-				ausdrücklichen Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO werden die
-				betroffenen Daten so lange gespeichert, bis Sie Ihre Einwilligung
-				widerrufen.
+				<b>4.1</b>&nbsp;Eine Liste wird mit einer zufälligen Kennung, den
+				Artikeln sowie Erstellungs- und Änderungszeitpunkt unverschlüsselt auf
+				dem Server gespeichert und zusätzlich in Ihrem Browser (IndexedDB). Wer
+				den Link kennt, kann die Liste lesen und ändern. Tragen Sie deshalb
+				keine vertraulichen Angaben ein.
 			</p>
 
 			<p>
-				Existieren gesetzliche Aufbewahrungsfristen für Daten, die im Rahmen
-				rechtsgeschäftlicher bzw. rechtsgeschäftsähnlicher Verpflichtungen auf
-				der Grundlage von Art. 6 Abs. 1 lit. b DSGVO verarbeitet werden, werden
-				diese Daten nach Ablauf der Aufbewahrungsfristen routinemäßig gelöscht,
-				sofern sie nicht mehr zur Vertragserfüllung oder Vertragsanbahnung
-				erforderlich sind und/oder unsererseits kein berechtigtes Interesse an
-				der Weiterspeicherung fortbesteht.
+				<b>4.2</b>&nbsp;Listen, die 90 Tage lang nicht geändert wurden, werden
+				beim nächsten Aufräumlauf gelöscht. Vor Änderungen an der Datenbank wird
+				eine Sicherung angelegt, die nach 90 Tagen ebenfalls beim nächsten
+				Aufräumlauf gelöscht wird; bis dahin kann sie bereits gelöschte Listen
+				enthalten. Für die automatischen Sicherungen bei Fly.io gilt 3.3
+				entsprechend.
 			</p>
 
 			<p>
-				Bei der Verarbeitung von personenbezogenen Daten auf Grundlage von Art.
-				6 Abs. 1 lit. f DSGVO werden diese Daten so lange gespeichert, bis Sie
-				Ihr Widerspruchsrecht nach Art. 21 Abs. 1 DSGVO ausüben, es sei denn,
-				wir können zwingende schutzwürdige Gründe für die Verarbeitung
-				nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder
-				die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung
-				von Rechtsansprüchen.
+				<b>4.3</b>&nbsp;Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser
+				berechtigtes Interesse ist, Ihnen die von Ihnen genutzten Funktionen
+				bereitzustellen und Daten nicht länger als nötig vorzuhalten.
+			</p>
+
+			<h2>5) Speicherung auf Ihrem Gerät (Apps)</h2>
+
+			<p>
+				Die Apps speichern auf Ihrem Gerät nur, was für ihre Funktion nötig ist:
+				die Daten aus 3) und 4), bei ClockOut außerdem den nicht exportierbaren
+				Schlüssel, Programmdateien für die Offline-Nutzung (Service Worker) und
+				einzelne Einstellungen, etwa die zuletzt geöffnete Liste oder dass Sie
+				den Hinweis zur Installation geschlossen oder „Installieren“ angetippt
+				haben. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG. ClockOut kann Ihrem
+				Browser anbieten, das Passwort in dessen Passwortspeicher abzulegen. Sie
+				können alles über die Einstellungen Ihres Browsers löschen. Die Website
+				www.rushsoft.de speichert nichts auf Ihrem Gerät, abgesehen vom üblichen
+				Zwischenspeicher des Browsers.
+			</p>
+
+			<h2>6) Kontakt per E-Mail</h2>
+
+			<p>
+				Wenn Sie uns eine E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihr
+				Anliegen zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO,
+				bei Anfragen zu einem Vertrag auch Art. 6 Abs. 1 lit. b DSGVO. Wir
+				löschen die Daten, wenn Ihr Anliegen abschließend geklärt ist und keine
+				gesetzlichen Aufbewahrungspflichten bestehen. Unsere E-Mails verarbeitet
+				die STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, in unserem
+				Auftrag (Art. 28 DSGVO).
+			</p>
+
+			<h2>7) Freiwillige Unterstützung mit Wero</h2>
+
+			<p>
+				In den Apps gibt es einen Link und einen QR-Code, um uns freiwillig
+				einen Betrag mit Wero zu senden. Der QR-Code liegt auf unserem Server.
+				Erst wenn Sie den Link öffnen oder den Code scannen, überträgt Ihr Gerät
+				Daten an den Anbieter von Wero, die EPI Company SE, De Lignestraat 13,
+				1000 Brüssel, Belgien, und an dort eingebundene Dienstleister, zum
+				Beispiel für die Cookie-Einwilligung; für die Verarbeitung dort gilt die
+				Datenschutzerklärung des Anbieters (
+				<a
+					href="https://wero-wallet.eu/privacy-center"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					https://wero-wallet.eu/privacy-center
+				</a>
+				). Die Zahlung führen Ihre Bank und unsere Bank aus. Unterlagen zu
+				Zahlungseingängen bewahren wir so lange auf, wie es das Steuerrecht
+				verlangt (Art. 6 Abs. 1 lit. c DSGVO, § 147 AO).
+			</p>
+
+			<h2>8) Links</h2>
+
+			<p>
+				Unsere Seiten verlinken auf andere Websites, zum Beispiel GitHub. Daten
+				werden dorthin erst übertragen, wenn Sie einen Link anklicken.
+			</p>
+
+			<h2>9) Ihre Rechte</h2>
+
+			<p>
+				Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art.
+				16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18),
+				Unterrichtung (Art. 19) und Datenübertragbarkeit (Art. 20) sowie das
+				Recht auf Beschwerde bei einer Aufsichtsbehörde (Art. 77), zum Beispiel
+				beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit
+				Baden-Württemberg.
 			</p>
 
 			<p>
-				Bei der Verarbeitung von personenbezogenen Daten zum Zwecke der
-				Direktwerbung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO werden diese
-				Daten so lange gespeichert, bis Sie Ihr Widerspruchsrecht nach Art. 21
-				Abs. 2 DSGVO ausüben.
+				Da es keine Konten gibt, können wir gespeicherte Daten in den Apps nur
+				anhand der Kennung in der Adresse Ihres Dokuments oder Ihrer Liste
+				finden.
 			</p>
 
 			<p>
-				Sofern sich aus den sonstigen Informationen dieser Erklärung über
-				spezifische Verarbeitungssituationen nichts anderes ergibt, werden
-				gespeicherte personenbezogene Daten im Übrigen dann gelöscht, wenn sie
-				für die Zwecke, für die sie erhoben oder auf sonstige Weise verarbeitet
-				wurden, nicht mehr notwendig sind.
+				<b>Widerspruchsrecht (Art. 21 DSGVO):</b> Wenn wir Ihre Daten aufgrund
+				eines berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO) verarbeiten,
+				können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben,
+				jederzeit widersprechen. Wir verarbeiten die Daten dann nicht mehr, es
+				sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre
+				Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung
+				dient der Geltendmachung, Ausübung oder Verteidigung von
+				Rechtsansprüchen.
+			</p>
+
+			<p>
+				Sie sind nicht verpflichtet, Daten bereitzustellen. Ohne die Daten aus
+				2.2 kann die Seite jedoch nicht angezeigt werden. Eine automatisierte
+				Entscheidungsfindung findet nicht statt.
 			</p>
 		</div>
 	)

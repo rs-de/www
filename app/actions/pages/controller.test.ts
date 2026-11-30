@@ -271,6 +271,18 @@ describe("legal pages", () => {
 		assert.doesNotMatch(html, /ec\.europa\.eu\/odr|Online-Streitbeilegung/)
 	})
 
+	it("names the processors and the apps in the privacy policy", async () => {
+		const html = await (await get("/privacy")).text()
+		assert.match(html, /<h1>Datenschutzerklärung<\/h1>/)
+		for (const name of ["Fly.io, Inc.", "STRATO GmbH", "EPI Company SE"]) {
+			assert.ok(html.includes(name), name)
+		}
+		assert.match(html, /„ClockOut“/)
+		assert.match(html, /„Einkaufsliste“/)
+		// No boilerplate about things that don't exist here.
+		assert.doesNotMatch(html, /Kontaktformular|Spende|Direktwerbung/)
+	})
+
 	it("marks the German legal text on English pages, not on German ones", async () => {
 		assert.match(
 			await (await get("/en/privacy")).text(),
