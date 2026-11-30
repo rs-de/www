@@ -42,19 +42,7 @@ Each rushsoft app owns a block of ports so dev servers, tests and agents running
 - Biome — linting and formatting (see `biome.json`)
 - No build step — server uses JIT transpilation via `remix/node-tsx`
 
-## Framework Identity — Remix 3 ≠ React ≠ Next.js
-
-The old site was Next.js (React, Pages Router). This app is Remix 3 — a different model.
-Never apply React or Next.js patterns here.
-
-| React / Next.js                        | Remix 3 (this app)                              |
-|----------------------------------------|-------------------------------------------------|
-| `import from 'react' / 'next/*'`       | `import from 'remix/routes', 'remix/component'` |
-| `useState / useEffect / hooks`         | closure state + `handle.update()`               |
-| `export default function Page() {}`    | `export function Page(handle: Handle<P>)`       |
-| `getStaticProps` / page props          | `handle.props` (typed, server-pushed)           |
-| File-based routing (`pages/`)          | `route()` builders in `app/routes.ts`           |
-| `next/head`, `next/link`, `next-intl`  | plain elements in the `Document` shell          |
+## Remix Docs
 
 See `.agents/skills/remix/SKILL.md` (from the Remix 3.3 starter) for the mental model. The canonical API docs are the ones installed with the pinned version: search `node_modules/remix/INDEX.md`, then `node_modules/remix/guides/` and `node_modules/remix/src/<subpath>/README.md`. Re-copy the skill from the `remix` package's scaffold template when upgrading Remix.
 
