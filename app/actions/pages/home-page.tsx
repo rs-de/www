@@ -46,6 +46,14 @@ export function HomePage(handle: Handle<HomePageProps>) {
 								{ b: (text) => <b>{text}</b> },
 							)}
 						</p>
+						<p class="home-hero__intro">
+							{rich(
+								t(
+									"I like working with <b>AI agents</b>. They take work off my hands, but not the understanding: I want to know what is being built and how it works.",
+								),
+								{ b: (text) => <b>{text}</b> },
+							)}
+						</p>
 						<p class="home-hero__contact">
 							{rich(t("<a>Contact</a> me"), {
 								a: (text) => (
@@ -59,21 +67,15 @@ export function HomePage(handle: Handle<HomePageProps>) {
 				</div>
 				<section class="prose home-section">
 					<h1>{t("My experience in numbers")}</h1>
-					<h2>{t("Programming languages")}</h2>
-					<p>
-						{PROGRAMMING_LANGUAGES.map(({ from, to, technology }) =>
-							experienceLine(from, to, technology),
-						)}
-					</p>
 					<h2>{t("Frontend frameworks")}</h2>
 					<p>
-						{FRONTEND_FRAMEWORKS.map(({ from, to, technology }) =>
+						{frontendFrameworks(t).map(({ from, to, technology }) =>
 							experienceLine(from, to, technology),
 						)}
 					</p>
 					<h2>{t("Tools and libraries")}</h2>
 					<p>
-						{TOOLS.map(({ name, href, mainUseCase, stillInUse }) => (
+						{tools(t).map(({ name, href, mainUseCase, stillInUse }) => (
 							<>
 								<span>
 									<span>{mainUseCase}</span>:&nbsp;
@@ -89,6 +91,12 @@ export function HomePage(handle: Handle<HomePageProps>) {
 								<br />
 							</>
 						))}
+					</p>
+					<h2>{t("Programming languages")}</h2>
+					<p>
+						{PROGRAMMING_LANGUAGES.map(({ from, to, technology }) =>
+							experienceLine(from, to, technology),
+						)}
 					</p>
 				</section>
 				<section class="prose home-section">
@@ -163,24 +171,25 @@ const PROGRAMMING_LANGUAGES = [
 	{ from: 1999, to: 2001, technology: "C++" },
 ]
 
-const FRONTEND_FRAMEWORKS = [
+// The most important one first.
+const frontendFrameworks = (t: Translator) => [
+	{ from: 2023, technology: t("Remix, now Remix 3") },
 	{ from: 2015, technology: "React" },
-	{ from: 2023, technology: "Remix" },
-	{ from: 2023, technology: "Next.js" },
-	{ from: 2023, technology: "tailwindcss" },
 	{ from: 2016, technology: "Redux" },
 	{ from: 2018, technology: "Redux Toolkit" },
 	{ from: 2019, technology: "Material UI (MUI)" },
 	{ from: 2019, technology: "storybook" },
+	{ from: 2023, to: 2026, technology: "Next.js" },
+	{ from: 2023, to: 2026, technology: "tailwindcss" },
 	{ from: 2009, to: 2014, technology: "Zend Framework" },
 ]
 
-// Tools still in use first.
-const TOOLS = [
+// The most important one first, retired ones last. Categories without t() read the same in German.
+const tools = (t: Translator) => [
 	{
-		name: "Docker",
-		href: "https://www.docker.com",
-		mainUseCase: "Deployment",
+		name: "Claude Code",
+		href: "https://claude.com/product/claude-code",
+		mainUseCase: t("AI agent"),
 		stillInUse: true,
 	},
 	{
@@ -190,81 +199,27 @@ const TOOLS = [
 		stillInUse: true,
 	},
 	{
-		name: "Github Copilot X",
-		href: "https://copilot.github.com/",
-		mainUseCase: "Code Completion",
-		stillInUse: true,
-	},
-	{
-		name: "Jira",
-		href: "https://www.atlassian.com/software/jira",
-		mainUseCase: "Issue Tracking",
+		name: "Node.js",
+		href: "https://nodejs.org/",
+		mainUseCase: t("Backend runtime"),
 		stillInUse: true,
 	},
 	{
 		name: "Express",
 		href: "https://expressjs.com/",
-		mainUseCase: "Backend Framework",
+		mainUseCase: t("Backend framework"),
 		stillInUse: true,
 	},
 	{
-		name: "Node.js",
-		href: "https://nodejs.org/",
-		mainUseCase: "Backend Runtime",
-		stillInUse: true,
-	},
-	{
-		name: "Prettier",
-		href: "https://prettier.io/",
-		mainUseCase: "Code Formatting",
-		stillInUse: true,
-	},
-	{
-		name: "ESLint",
-		href: "https://eslint.org/",
-		mainUseCase: "Code Linting",
-		stillInUse: true,
-	},
-	{
-		name: "Vite",
-		href: "https://vitejs.dev/",
-		mainUseCase: "Bundler",
-		stillInUse: true,
-	},
-	{
-		name: "git",
-		href: "https://git-scm.com/",
-		mainUseCase: "Version Control",
-		stillInUse: true,
-	},
-	{
-		name: "github",
-		href: "https://github.com",
-		mainUseCase: "Version Control",
-		stillInUse: true,
-	},
-	{
-		name: "gitlab",
-		href: "https://gitlab.com/",
-		mainUseCase: "Version Control",
-		stillInUse: true,
-	},
-	{
-		name: "npm",
-		href: "https://www.npmjs.com/",
-		mainUseCase: "Package Manager",
-		stillInUse: true,
-	},
-	{
-		name: "Cypress",
-		href: "https://www.cypress.io/",
-		mainUseCase: "End-to-End Testing",
+		name: "SQLite",
+		href: "https://www.sqlite.org/",
+		mainUseCase: t("Database"),
 		stillInUse: true,
 	},
 	{
 		name: "knex.js",
 		href: "https://knexjs.org/",
-		mainUseCase: "RDMS Query Builder",
+		mainUseCase: t("SQL query builder"),
 		stillInUse: true,
 	},
 	{
@@ -274,21 +229,111 @@ const TOOLS = [
 		stillInUse: true,
 	},
 	{
+		name: "Docker",
+		href: "https://www.docker.com",
+		mainUseCase: t("Deployment"),
+		stillInUse: true,
+	},
+	{
+		name: "Fly.io",
+		href: "https://fly.io/",
+		mainUseCase: "Hosting",
+		stillInUse: true,
+	},
+	{
+		name: "git",
+		href: "https://git-scm.com/",
+		mainUseCase: t("Version control"),
+		stillInUse: true,
+	},
+	{
+		name: "GitHub",
+		href: "https://github.com",
+		mainUseCase: t("Version control"),
+		stillInUse: true,
+	},
+	{
+		name: "GitLab",
+		href: "https://gitlab.com/",
+		mainUseCase: t("Version control"),
+		stillInUse: true,
+	},
+	{
+		name: "pnpm",
+		href: "https://pnpm.io/",
+		mainUseCase: t("Package manager"),
+		stillInUse: true,
+	},
+	{
+		name: "Vite",
+		href: "https://vitejs.dev/",
+		mainUseCase: "Bundler",
+		stillInUse: true,
+	},
+	{
+		name: "Biome",
+		href: "https://biomejs.dev/",
+		mainUseCase: t("Code formatting and linting"),
+		stillInUse: true,
+	},
+	{
+		name: "Playwright",
+		href: "https://playwright.dev/",
+		mainUseCase: t("End-to-end testing"),
+		stillInUse: true,
+	},
+	{
+		name: "Lighthouse",
+		href: "https://developer.chrome.com/docs/lighthouse/overview",
+		mainUseCase: t("Website audits"),
+		stillInUse: true,
+	},
+	{
 		name: "SonarQube",
 		href: "https://www.sonarqube.org/",
-		mainUseCase: "Code Quality",
+		mainUseCase: t("Code quality"),
 		stillInUse: true,
 	},
 	{
 		name: "OWASP",
 		href: "https://owasp.org/",
-		mainUseCase: "Security",
+		mainUseCase: t("Security"),
 		stillInUse: true,
+	},
+	{
+		name: "Jira",
+		href: "https://www.atlassian.com/software/jira",
+		mainUseCase: t("Issue tracking"),
+		stillInUse: true,
+	},
+	{
+		name: "Cypress",
+		href: "https://www.cypress.io/",
+		mainUseCase: t("End-to-end testing"),
+		stillInUse: false,
+	},
+	{
+		name: "ESLint",
+		href: "https://eslint.org/",
+		mainUseCase: t("Code linting"),
+		stillInUse: false,
+	},
+	{
+		name: "Prettier",
+		href: "https://prettier.io/",
+		mainUseCase: t("Code formatting"),
+		stillInUse: false,
+	},
+	{
+		name: "npm",
+		href: "https://www.npmjs.com/",
+		mainUseCase: t("Package manager"),
+		stillInUse: false,
 	},
 	{
 		name: "composer",
 		href: "https://getcomposer.org/",
-		mainUseCase: "Package Manager",
+		mainUseCase: t("Package manager"),
 		stillInUse: false,
 	},
 	{
@@ -300,7 +345,7 @@ const TOOLS = [
 	{
 		name: "nginx",
 		href: "https://nginx.org/",
-		mainUseCase: "Webserver",
+		mainUseCase: t("Web server"),
 		stillInUse: false,
 	},
 ]
