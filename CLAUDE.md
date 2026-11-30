@@ -13,11 +13,7 @@ Commit messages follow Conventional Commits (see the `conventional-commits` skil
 
 ## Rebuild Status
 
-The Next.js → Remix 3 rebuild is complete and live since 2026-11-28 (diary.md entries 1–14; projects page refreshed in entry 15). It was a 1:1 port keeping the existing URLs (`/`, `/de`, `/en/blog/<id>`, `/de/projects`, `/imprint`, …); the content refresh comes next. The last Next.js version is the tag `nextjs-final` — read its source with `git show nextjs-final:<path>` (e.g. `git show nextjs-final:src/pages/index.tsx`).
-
-Collected for the content refresh (deliberately unchanged in the port):
-
-- Blog: DeepL titles like "Bauchgefühl schätzt"; German notice box was meant to be yellow (its Tailwind classes never existed, so it is grey)
+The Next.js → Remix 3 rebuild is complete and live since 2026-11-28 (diary.md entries 1–14; projects page refreshed in entry 15). It was a 1:1 port keeping the existing URLs (`/`, `/de`, `/en/blog/<id>`, `/de/projects`, `/imprint`, …). The content refresh (projects, home, privacy) is done; the blog stays as it is. The last Next.js version is the tag `nextjs-final` — read its source with `git show nextjs-final:<path>` (e.g. `git show nextjs-final:src/pages/index.tsx`).
 
 ## Project Commands
 
