@@ -1,15 +1,31 @@
 // Blog post metadata, newest first. Each post's text lives in
 // content/<lang>/blogposts/<id>.md; its first "## " heading is the post's
-// <h1>. The German texts are DeepL translations, published as such.
+// <h1>. The German texts up to 2023 are DeepL translations (`deepl`), published
+// as such.
 export const BLOGPOSTS: Array<{
 	id: string
 	created: string
 	title: { en: string; de: string }
 	description: { en: string; de: string }
+	/** The German text is an unedited DeepL translation; the page says so. */
+	deepl?: boolean
 }> = [
+	{
+		id: "remix-3-with-ai-agents",
+		created: "2026-12-01",
+		title: {
+			en: "Three apps, one framework, and AI agents that had to ask first",
+			de: "Drei Apps, ein Framework und KI-Agenten, die erst fragen mussten",
+		},
+		description: {
+			en: "How I moved three web apps to Remix 3 with AI agents, what went well and what did not",
+			de: "Wie ich drei Web-Apps mit KI-Agenten auf Remix 3 umgestellt habe, was gut lief und was nicht",
+		},
+	},
 	{
 		id: "2023-04-why-no-dark-light-theme-switch",
 		created: "2023-08-17",
+		deepl: true,
 		title: {
 			en: "Darkmode and it's toggle button",
 			de: "Darkmode und sein Umschalter",
@@ -22,6 +38,7 @@ export const BLOGPOSTS: Array<{
 	{
 		id: "artificial-intelligence-developer-support",
 		created: "2023-07-19",
+		deepl: true,
 		title: {
 			en: "Artificial intelligence developer support",
 			de: "KI-Unterstützung für Entwickler",
@@ -34,6 +51,7 @@ export const BLOGPOSTS: Array<{
 	{
 		id: "web-app-quality-assurance",
 		created: "2023-07-11",
+		deepl: true,
 		title: {
 			en: "Web application quality assurance",
 			de: "Qualitätssicherung von Webanwendungen",
@@ -46,6 +64,7 @@ export const BLOGPOSTS: Array<{
 	{
 		id: "javascript-the-web-language",
 		created: "2023-06-26",
+		deepl: true,
 		title: { en: "PHP or JavaScript?", de: "PHP oder JavaScript?" },
 		description: {
 			en: "Why we should consider to use more JavaScript for web development",
@@ -55,6 +74,7 @@ export const BLOGPOSTS: Array<{
 	{
 		id: "thank-you-open-source",
 		created: "2020-06-20",
+		deepl: true,
 		title: {
 			en: "Thank you open source! And how do we support it?",
 			de: "Danke, Open Source! Und wie unterstützen wir es?",
@@ -67,6 +87,7 @@ export const BLOGPOSTS: Array<{
 	{
 		id: "gut-feeling-estimates",
 		created: "2018-10-05",
+		deepl: true,
 		title: {
 			en: "Gut feeling estimates",
 			de: "Schätzungen aus dem Bauch heraus",

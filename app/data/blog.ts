@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 
 import { BLOGPOSTS } from "../../content/blogposts.ts"
-import type { Lang } from "../utils/i18n.ts"
+import { DEFAULT_LANG, type Lang } from "../utils/i18n.ts"
 import { renderMarkdown } from "../utils/markdown.ts"
 
 export interface BlogPost {
@@ -12,6 +12,8 @@ export interface BlogPost {
 	description: string
 	/** The post's own first heading, shown as its <h1>. */
 	heading: string
+	/** The text is an unedited DeepL translation. */
+	deepl: boolean
 	/** Rendered body after the heading. Trusted: the repo's own markdown. */
 	html: string
 }
@@ -39,6 +41,7 @@ function render(meta: (typeof BLOGPOSTS)[number], lang: Lang): BlogPost {
 		title: meta.title[lang],
 		description: meta.description[lang],
 		heading,
+		deepl: lang !== DEFAULT_LANG && meta.deepl === true,
 		html: renderMarkdown(body),
 	}
 }

@@ -3,7 +3,7 @@ import { type Handle, unsafeHTML } from "remix/component"
 import type { BlogPost } from "../../data/blog.ts"
 import { routes } from "../../routes.ts"
 import { rich } from "../../ui/rich-text.tsx"
-import { createTranslator, DEFAULT_LANG, type Lang } from "../../utils/i18n.ts"
+import { createTranslator, type Lang } from "../../utils/i18n.ts"
 
 export interface BlogPostPageProps {
 	lang: Lang
@@ -18,7 +18,7 @@ export function BlogPostPage(handle: Handle<BlogPostPageProps>) {
 		return (
 			<article class="prose blog-post">
 				<h1>{post.heading}</h1>
-				{lang !== DEFAULT_LANG && (
+				{post.deepl && (
 					<div class="blog-post__translation-notice">
 						{rich(
 							t(

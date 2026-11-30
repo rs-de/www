@@ -47,9 +47,10 @@ test.describe("language", () => {
 		page,
 	}) => {
 		await page.goto("/de/blog")
+		// The newest posts aren't DeepL translations, the oldest one is.
 		await page
 			.getByRole("link", { name: /Weiterlesen/ })
-			.first()
+			.last()
 			.click()
 		await expect(page).toHaveURL(/\/de\/blog\/[\w-]+$/)
 		const id = new URL(page.url()).pathname.split("/").pop()

@@ -113,7 +113,7 @@ describe("blog", () => {
 	it("lists every post with date and link, in English", async () => {
 		const html = await (await get("/blog")).text()
 		assert.match(html, /<h1>Blogposts<\/h1>/)
-		assert.equal(html.match(/class="blog-card"/g)?.length, 6)
+		assert.equal(html.match(/class="blog-card"/g)?.length, 7)
 		assert.match(html, /Darkmode and it's toggle button/)
 		assert.match(html, /<time datetime="2023-08-17">Aug 17, 2023<\/time>/)
 		assert.match(html, /href="\/blog\/2023-04-why-no-dark-light-theme-switch"/)
@@ -166,6 +166,14 @@ describe("blog", () => {
 			html,
 			/von DeepL übersetzt[\s\S]*<a href="\/en\/blog\/thank-you-open-source"><b>englische Version<\/b><\/a>/,
 		)
+	})
+
+	it("shows no translation notice on posts DeepL didn't translate", async () => {
+		const german = await (await get("/de/blog/remix-3-with-ai-agents")).text()
+		assert.match(german, /<h1>Drei Apps, ein Framework/)
+		assert.doesNotMatch(german, /von DeepL übersetzt/)
+		const english = await (await get("/en/blog/thank-you-open-source")).text()
+		assert.doesNotMatch(english, /DeepL/)
 	})
 
 	it("returns 404 for unknown posts", async () => {
@@ -446,7 +454,7 @@ describe("seo", () => {
 		assert.equal(response.status, 200)
 		assert.match(response.headers.get("Content-Type") ?? "", /application\/xml/)
 		const xml = await response.text()
-		assert.equal(xml.match(/<url>/g)?.length, (5 + 6) * 2)
+		assert.equal(xml.match(/<url>/g)?.length, (5 + 7) * 2)
 		assert.match(
 			xml,
 			/<loc>https:\/\/www\.rushsoft\.de\/de\/blog\/thank-you-open-source<\/loc>\n\s*<lastmod>2020-06-20<\/lastmod>/,
