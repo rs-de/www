@@ -3,11 +3,11 @@
 Jochen Probst's homepage: a static-content site (home, projects, blog,
 imprint, privacy) in English and German.
 
-## Diary Workflow
+## Change Workflow
 
-This project follows the discuss-then-commit diary loop and `diary.md` conventions documented in the `webapp-paradigms` skill's `reference/diary-workflow.md` (global, shared across apps — load it if the rule details are unclear, or before changing them).
+This project follows the discuss-then-commit loop documented in the `webapp-paradigms` skill's `reference/change-workflow.md` (global, shared across apps — load it if the rule details are unclear, or before changing them). Reasons go into the commit message, lasting decisions into this file. `diary.md` is the closed build history up to November 2026; don't add to it.
 
-`diary.md` lives at the repo root. Prefer `git restore <file>` over the Edit tool when reverting a tracked file to its last committed state.
+Prefer `git restore <file>` over the Edit tool when reverting a tracked file to its last committed state.
 
 Commit messages follow Conventional Commits (see the `conventional-commits` skill in the sibling clockout repo).
 

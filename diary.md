@@ -51,3 +51,8 @@ Pre-diary (retroactive): register scaffolded Remix skill for Claude Code
 
 15. Refresh projects page: three 2026 entries, live links, desktop-only QR codes
     `(add content/*/projects/2026-*.md, app screenshots, QR SVGs; fix 2023 texts)`
+
+---
+
+Closed on 2026-12-01: most entries repeated the Git history. Reasons now go into
+the commit messages (`git log`), lasting decisions into `CLAUDE.md`.
